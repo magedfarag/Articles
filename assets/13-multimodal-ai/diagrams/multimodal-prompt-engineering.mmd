@@ -1,0 +1,12 @@
+%% Multimodal Prompt Engineering Workflow
+flowchart TD
+  A[Structured Tags & Templates] --> B[Adaptive Context Length]
+  B --> C[Task-Specific Prefixes]
+  C --> D[Prompt Construction]
+  D --> E[Image Bytes]
+  D --> F[User Query]
+  D --> G[Previous Dialog]
+  E --> H[Fusion Layer]
+  F --> H
+  G --> H
+  H --> I[Model Output]

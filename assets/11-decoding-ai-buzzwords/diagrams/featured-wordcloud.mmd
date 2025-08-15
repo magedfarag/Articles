@@ -1,0 +1,26 @@
+%% Word cloud style diagram for AI buzzwords prominence
+%% Note: Mermaid doesn't have true word cloud; we emulate with nodes sized by fontSize and weight.
+%% Value-add: conveys relative prominence and grouping of terms used in the article.
+%% Accessibility: high-contrast fills, descriptive labels.
+%%
+%% Rendering hint: use transparent background for web blending.
+
+flowchart TB
+  classDef big fill:#f9c74f,stroke:#333,stroke-width:2,color:#111,font-weight:bold
+  classDef med fill:#90be6d,stroke:#333,stroke-width:2,color:#111
+  classDef small fill:#43aa8b,stroke:#333,stroke-width:2,color:#111
+
+  LLM(["LLM"]):::big
+  Embeddings(["Embeddings"]):::med
+  ZeroShot(["Zero-Shot"]):::med
+  RLHF(["RLHF"]):::med
+  PromptEng(["Prompt Engineering"]):::small
+  CoT(["Chain-of-Thought"]):::small
+  RAG(["RAG"]):::small
+
+  LLM --- Embeddings
+  LLM --- ZeroShot
+  Embeddings --- RAG
+  PromptEng --- CoT
+  ZeroShot -. related .- PromptEng
+  RLHF -. training .- LLM

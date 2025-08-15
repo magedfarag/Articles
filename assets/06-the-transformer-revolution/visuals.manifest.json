@@ -1,0 +1,55 @@
+{
+  "article": 6,
+  "slug": "06-the-transformer-revolution",
+  "visuals": [
+    {
+      "id": "scaled-dot-product-attention",
+      "source": "diagrams/self-attention-scaled-dot-product.mmd",
+      "alt": "Scaled dot-product attention showing Q, K, V, softmax and weighted sum",
+      "placement": "Section 1: Attention core",
+      "caption": "Scaled dot-product attention"
+    },
+    {
+      "id": "multi-head-attention",
+      "source": "diagrams/multi-head-attention.mmd",
+      "alt": "Multi-head attention with parallel heads and output projection",
+      "placement": "Section 1: Attention core, after formula",
+      "caption": "Multi-head attention"
+    },
+    {
+      "id": "encoder-layer",
+      "source": "diagrams/encoder_layer.mmd",
+      "alt": "Transformer encoder layer with attention, add & norm, and feed-forward",
+      "placement": "Section 2: Encoder/Decoder blocks",
+      "caption": "Transformer encoder layer"
+    },
+    {
+      "id": "encoder-decoder-interaction",
+      "source": "diagrams/encoder-decoder-interaction.mmd",
+      "alt": "Encoder-decoder interaction with cross-attention and masked self-attention",
+      "placement": "Section 2: After encoder layer diagram",
+      "caption": "Encoder–Decoder interaction"
+    },
+    {
+      "id": "positional-encoding",
+      "source": "diagrams/positional-encoding.mmd",
+      "alt": "Positional encoding being added to token embeddings with sin/cos formulas",
+      "placement": "Section 3: Positional encodings",
+      "caption": "Positional encoding"
+    },
+    {
+      "id": "vit-overview",
+      "source": "diagrams/vit-overview.mmd",
+      "alt": "Vision Transformer overview from patches to encoder and classification head",
+      "placement": "Section 3/4: ViT overview",
+      "caption": "Vision Transformer overview"
+    },
+    {
+      "id": "multimodal-transformer-architecture",
+      "source": "diagrams/multimodal-transformer-architecture.mmd",
+      "alt": "Multimodal Transformer combining text and image embeddings",
+      "placement": "Section 4: Multimodal",
+      "caption": "Multimodal Transformer"
+    }
+  ]
+}

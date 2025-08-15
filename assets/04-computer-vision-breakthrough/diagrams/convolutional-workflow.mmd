@@ -1,0 +1,8 @@
+flowchart LR
+    Input[Input Image Patch] --> Kernel[Apply Kernel]
+    Kernel --> FeatureMap[Feature Map]
+    FeatureMap --> Activation[Activation Function]
+    Activation --> Pooling[Pooling]
+    Pooling --> Output[Output Feature]
+    style Input fill:#eef,stroke:#007bff,stroke-width:2px
+    style Output fill:#f8f9fa,stroke:#3498db,stroke-width:2px

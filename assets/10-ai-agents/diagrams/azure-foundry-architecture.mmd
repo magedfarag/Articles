@@ -1,0 +1,73 @@
+graph TB
+    subgraph "🔒 Security & Identity Layer"
+        direction LR
+        S1["🆔 Entra ID Integration<br/>Single Sign-On & MFA"]
+        S2["👥 RBAC Controls<br/>Fine-grained Permissions"]
+        S3["🌐 Network Isolation<br/>Private Endpoints & VNets"]
+        S4["🔐 Data Encryption<br/>At Rest & In Transit"]
+    end
+    
+    subgraph "🚀 Agent Services Layer"
+        direction LR
+        AS1["🤖 Agent Runtime<br/>Scalable Execution Engine"]
+        AS2["💬 Conversation Management<br/>Multi-turn Context Handling"]
+        AS3["🔧 Tool Orchestration<br/>Dynamic Function Calling"]
+        AS4["🧠 Memory Systems<br/>Vector & Graph Databases"]
+    end
+    
+    subgraph "🎯 Model & Integration Layer"
+        direction LR
+        MI1["🧠 Azure OpenAI<br/>GPT-4, GPT-4o, o1-preview"]
+        MI2["🔧 Custom Models<br/>Fine-tuned & Domain-specific"]
+        MI3["🌐 External APIs<br/>REST, GraphQL, Webhooks"]
+        MI4["📊 Data Connectors<br/>SQL, NoSQL, Data Lakes"]
+    end
+    
+    subgraph "📊 Observability & Governance"
+        direction LR
+        OG1["📈 Application Insights<br/>Real-time Monitoring"]
+        OG2["💰 Cost Management<br/>Usage Tracking & Budgets"]  
+        OG3["📋 Compliance Monitoring<br/>Audit Logs & Policies"]
+        OG4["🎯 Performance Analytics<br/>Success Metrics & KPIs"]
+    end
+    
+    %% Layer connections
+    S1 --> AS1
+    S2 --> AS2
+    S3 --> AS3
+    S4 --> AS4
+    
+    AS1 --> MI1
+    AS2 --> MI2
+    AS3 --> MI3
+    AS4 --> MI4
+    
+    AS1 --> OG1
+    AS2 --> OG2
+    AS3 --> OG3
+    AS4 --> OG4
+    
+    %% Cross-layer security connections
+    S1 -.->|"Secure Access"| MI1
+    S2 -.->|"Permission Control"| OG3
+    S3 -.->|"Network Security"| MI3
+    
+    %% Styling
+    style S1 fill:#ffebee,stroke:#c62828,stroke-width:2px
+    style S2 fill:#ffebee,stroke:#c62828,stroke-width:2px
+    style AS1 fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    style AS2 fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    style MI1 fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    style MI2 fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    style OG1 fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
+    style OG2 fill:#fff3e0,stroke:#ef6c00,stroke-width:2px
+    
+    %% Secondary components
+    style S3 fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    style S4 fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    style AS3 fill:#e1f5fe,stroke:#0277bd,stroke-width:1px
+    style AS4 fill:#e1f5fe,stroke:#0277bd,stroke-width:1px
+    style MI3 fill:#e0f2e1,stroke:#388e3c,stroke-width:1px
+    style MI4 fill:#e0f2e1,stroke:#388e3c,stroke-width:1px
+    style OG3 fill:#fff8e1,stroke:#f57c00,stroke-width:1px
+    style OG4 fill:#fff8e1,stroke:#f57c00,stroke-width:1px

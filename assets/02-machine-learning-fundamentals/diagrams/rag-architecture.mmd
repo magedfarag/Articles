@@ -1,0 +1,19 @@
+flowchart TD
+  A[Training Data] --> B[Feature Extraction]
+  B --> C[Algorithm Selection]
+  C --> D{Algorithm Type}
+  D -->|Linear| E[Linear Regression]
+  D -->|Tree-based| F[Decision Tree]
+  D -->|Ensemble| G[Random Forest]
+  E --> H[Gradient Descent]
+  F --> I[Split Criteria]
+  G --> J[Bootstrap Sampling]
+  H --> K[Model Parameters]
+  I --> K
+  J --> K
+  K --> L[Validation]
+  L --> M{Overfitting?}
+  M -->|Yes| N[Regularization]
+  M -->|No| O[Final Model]
+  N --> L
+  O --> P[Predictions]

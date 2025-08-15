@@ -1,0 +1,41 @@
+{
+  "article": 5,
+  "slug": "05-from-words-to-numbers",
+  "visuals": [
+    {
+      "id": "featured-image",
+      "source": "diagrams/featured-image.mmd",
+      "alt": "Pipeline from raw text through tokenization and numericalization to embeddings and model-ready tensors",
+      "placement": "Top: hero/featured",
+      "caption": "From Text to Tensors"
+    },
+    {
+      "id": "tokenization-comparison",
+      "source": "diagrams/tokenization-comparison.mmd",
+      "alt": "Comparison of whitespace tokenization, subword BPE/WordPiece/SentencePiece, showing how a sample sentence splits differently",
+      "placement": "Section 1: Tokenization Basics",
+      "caption": "Tokenization Methods Compared"
+    },
+    {
+      "id": "bow-vs-tfidf",
+      "source": "diagrams/bow-vs-tfidf.mmd",
+      "alt": "Flow from documents to vocabulary to Bag-of-Words count vectors versus TF-IDF weighted vectors",
+      "placement": "Section 2: Bag-of-Words and TF-IDF",
+      "caption": "BoW vs TF-IDF"
+    },
+    {
+      "id": "embedding-similarity-graph",
+      "source": "diagrams/embedding-similarity-graph.mmd",
+      "alt": "Conceptual embedding space showing semantically similar words clustered together with illustrative relationships",
+      "placement": "Section 3: Embeddings and Meaning",
+      "caption": "Semantic Neighborhoods"
+    },
+    {
+      "id": "cosine-similarity",
+      "source": "diagrams/cosine-similarity.mmd",
+      "alt": "Diagram illustrating cosine similarity: dot product over norms with the angle between vectors",
+      "placement": "Section 4: Measuring Similarity",
+      "caption": "Cosine Similarity Intuition"
+    }
+  ]
+}

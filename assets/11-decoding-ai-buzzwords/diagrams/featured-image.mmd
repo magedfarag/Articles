@@ -1,0 +1,21 @@
+%% Featured image: word cloud style representing AI buzzwords prominence
+%% Mirrors the same content as featured-wordcloud for HTML filename compatibility
+flowchart TB
+  classDef big fill:#f9c74f,stroke:#333,stroke-width:2,color:#111,font-weight:bold
+  classDef med fill:#90be6d,stroke:#333,stroke-width:2,color:#111
+  classDef small fill:#43aa8b,stroke:#333,stroke-width:2,color:#111
+
+  LLM(["LLM"]):::big
+  Embeddings(["Embeddings"]):::med
+  ZeroShot(["Zero-Shot"]):::med
+  RLHF(["RLHF"]):::med
+  PromptEng(["Prompt Engineering"]):::small
+  CoT(["Chain-of-Thought"]):::small
+  RAG(["RAG"]):::small
+
+  LLM --- Embeddings
+  LLM --- ZeroShot
+  Embeddings --- RAG
+  PromptEng --- CoT
+  ZeroShot -. related .- PromptEng
+  RLHF -. training .- LLM

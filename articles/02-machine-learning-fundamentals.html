@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Learning Fundamentals: Teaching Computers to Learn from Data</title>
+    <meta name="description" content="Cover the key paradigms, algorithms, and best practices of machine learning, with real-world analogies and Python examples using scikit-learn.">
+    <meta name="keywords" content="machine-learning, supervised-learning, unsupervised-learning, reinforcement-learning, gradient-descent, data-quality, scikit-learn">
+    <meta name="author" content="AI Article Series">
+    <meta property="og:title" content="Machine Learning Fundamentals: Teaching Computers to Learn from Data">
+    <meta property="og:description" content="Cover the key paradigms, algorithms, and best practices of machine learning, with real-world analogies and Python examples using scikit-learn.">
+    <meta property="og:type" content="article">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #34495e;
+            margin-top: 25px;
+        }
+        .meta-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .learning-objectives {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .code-block {
+            background: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 14px;
+        }
+        .image-container {
+            text-align: center;
+            margin: 25px 0;
+        }
+        
+        .image-container img {
+            max-width: 500px;
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .image-caption {
+            font-style: italic;
+            color: #666;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .next-steps {
+            background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%);
+            border: 1px solid #81d4fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 4px 12px rgba(129, 212, 250, 0.2);
+        }
+        
+        .next-steps h2 {
+            color: #0277bd;
+            margin-top: 0;
+        }
+        
+        .further-reading {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        
+        .further-reading h2 {
+            color: #495057;
+            margin-top: 0;
+        }
+        .further-reading ul {
+            margin: 10px 0;
+        }
+        .table-responsive {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+        blockquote {
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+            padding: 10px 20px;
+            background: #f8f9fa;
+            font-style: italic;
+        }
+        
+        .two-column-layout {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        
+        .two-column-layout > div {
+            flex: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .two-column-layout {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        .section-divider {
+            border: 0;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #3498db, transparent);
+            margin: 40px 0;
+        }
+        
+        .table-of-contents {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .table-of-contents h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .table-of-contents ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .table-of-contents a {
+            text-decoration: none;
+            color: #3498db;
+        }
+        
+        .table-of-contents a:hover {
+            text-decoration: underline;
+        }
+        
+        .highlight-box {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .highlight-box strong {
+            color: #856404;
+        }
+        
+        .key-takeaway {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .key-takeaway strong {
+            color: #f8f9fa;
+        }
+        
+        .paradigm-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 1px solid #e9ecef;
+        }
+        
+        .paradigm-section h4 {
+            color: #2c3e50;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .algorithm-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: box-shadow 0.3s ease;
+        }
+        
+        .algorithm-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            border: none;
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .code-block pre {
+            margin: 0;
+        }
+        
+        .section-intro {
+            font-size: 18px;
+            color: #495057;
+            font-style: italic;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f1f3f4;
+            border-left: 4px solid #3498db;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Full screen image modal styles */
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            animation: fadeIn 0.3s;
+        }
+
+        .image-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            max-width: 95%;
+            max-height: 95%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #333;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover,
+        .close-modal:focus {
+            color: #666;
+        }
+
+        .image-container img {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .image-container img:hover {
+            transform: scale(1.02); cursor: pointer;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        .image-modal.fade-out {
+            animation: fadeOut 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+<article>
+    <div class="meta-info">
+        <strong>Published:</strong> August 04, 2025 | <strong>Author:</strong> AI Article Series<br>
+        <strong>Tags:</strong> machine-learning, supervised-learning, unsupervised-learning, reinforcement-learning,
+        gradient-descent, data-quality, scikit-learn<br>
+        <strong>Categories:</strong> AI Fundamentals, Machine Learning, Technology
+    </div>
+    
+    <h1>Machine Learning Fundamentals: Teaching Computers to Learn from Data</h1>
+    
+    <h2>Introduction</h2>
+    <p>Ever thought about why video streaming services often suggest the next episode perfectly tailored to your tastes even
+        before you have made up your mind? What gives these services the power to read your mind? The secret is the use of
+        machine learning (ML), which uses algorithms to find patterns within the provided data instead of following a set of
+        rules.</p>
+    <p>Unlike traditional programming that requires you to give the computer a set of instructions to follow, ML systems
+        learn and enhance results based on the provided data. ML systems scan through and analyze a certain dataset,
+        fine-tune their internal weights, and forecast results based on the new data that will be provided. This is useful
+        across many industries including recommendation systems, fraud detection, medical diagnostics, and a lot more.</p>
+        
+    <div class="key-takeaway">
+        <strong>Key Insight:</strong> Machine learning represents a fundamental shift from rule-based programming to pattern recognition from data. Instead of explicitly coding every scenario, we train models to generalize from examples.
+    </div>
+    <div class="learning-objectives">
+        <h3>What You'll Learn</h3>
+        <ul>
+            <li>The modern machine learning paradigms (supervised, unsupervised, semi-supervised, self-supervised, and reinforcement) and when to use each</li>
+            <li>Core algorithms like linear regression, decision trees, clustering, and gradient descent optimization</li>
+            <li>Essential preprocessing and feature engineering techniques to prepare real-world data</li>
+            <li>Best practices for evaluation, validation, and avoiding common pitfalls such as overfitting</li>
+        </ul>
+        <p><strong>Series Context:</strong> For historical context, see <a href="./01-The AI Evolution.html">Article 1: The AI Evolution</a>.</p>
+    </div>
+    
+    <div class="table-of-contents">
+        <h3>Table of Contents</h3>
+        <ol>
+            <li><a href="#learning-paradigms">Learning Paradigms</a></li>
+            <li><a href="#core-algorithms">Core Algorithms</a></li>
+            <li><a href="#preprocessing-feature-engineering">Preprocessing & Feature Engineering</a></li>
+            <li><a href="#model-evaluation">Model Evaluation & Validation</a></li>
+            <li><a href="#conclusion">Conclusion</a></li>
+        </ol>
+    </div>
+    
+    <hr class="section-divider">
+
+    <h2 id="learning-paradigms">Section 1: Learning Paradigms</h2>
+    
+    <div class="section-intro">
+        Machine learning isn't just one approach, there are many ways computers can learn from data, each with its own strengths and ideal use cases. Modern practice relies on five approaches (supervised, unsupervised, semi-supervised, self-supervised and reinforcement).
+    </div>
+
+    <h3>What are Learning Approaches?</h3>
+    <div class="two-column-layout">
+        <div>
+            <p>Think of teaching a kid to ride a bike. If you guide them and correct each wobble, that's <em>supervised learning</em>. If you let them explore on their own and discover balance points, that's <em>unsupervised learning</em>. And if you reward them with praise each time they improve, that's <em>reinforcement learning</em>.</p>
+            <p><strong>Diagram Deep Dive:</strong> The workflow diagram illustrates the complete machine learning lifecycle as an iterative process, not a linear path. Starting with raw data (often messy and incomplete), you move through data cleaning where you handle missing values, remove duplicates, and fix inconsistencies. The feature engineering phase transforms this clean data into meaningful inputs. Raw features are rarely optimal for machine learning algorithms. Consider a dataset with customer birthdates - the raw date "1985-03-15" tells us little, but extracting "age" (40 years), "birth_month" (March), or "generation" (Millennial) creates predictive signals.</p>
+        </div> 
+        <div>    
+            <figure class="image-container" data-visual-id="ml-workflow">
+                <img src="../assets/02-machine-learning-fundamentals/images/ml-workflow.svg" alt="Complete machine learning workflow from raw data through preprocessing, feature engineering, train/validation split, model selection (supervised, unsupervised, reinforcement learning), training, cross-validation, hyperparameter tuning, and final deployment. Shows decision points and feedback loops that are essential for successful ML projects." loading="lazy" decoding="async" width="500" height="auto" />
+                <div class="image-caption">Machine Learning Workflow</div>
+            </figure>
+        </div>
+    </div>
+    <p><strong>Feature engineering examples:</strong></p>
+    <ul>
+        <li><strong>Scaling:</strong> Standardizing numerical features to a common scale (e.g., 0-1 or z-scores) to prevent bias towards larger values.</li>
+        <li><strong>Encoding:</strong> Converting categorical variables into numerical formats (e.g., one-hot encoding for "red", "blue", "green").</li>
+        <li><strong>Interaction Terms:</strong> Creating new features that capture relationships between existing ones (e.g., multiplying "age" and "income" to capture spending power).</li>
+    </ul>
+    <p><strong>The five learning paradigm branches:</strong> supervised learning (with labeled examples), unsupervised learning (finding patterns without labels), semi-supervised learning (a mix of both), self-supervised learning (using the data itself for supervision), and reinforcement learning (learning through trial and reward). Notice the feedback loops - if your model performs poorly during validation, you don't just accept it. You might return to feature engineering to create better predictors, collect more data, or try different algorithms. The final deployment stage includes monitoring for model drift - when real-world data changes and your model's performance degrades over time.</p>
+
+    <p><strong>Critical Decision Points:</strong> The diamond shapes represent key decisions: "Is data quality sufficient?" leads you back to cleaning if needed. "Does model meet performance threshold?" might send you back to algorithm selection or hyperparameter tuning. This iterative nature is what makes ML both powerful and challenging.</p>
+
+    <h3>Learning Paradigms Overview</h3>    
+    <div class="paradigm-section">
+    <h4>Supervised Learning</h4>
+    <div class="two-column-layout">
+        <div>
+            <p><strong>Supervised Learning</strong>: The model learns from labeled examples (features <code>X</code> with targets <code>y</code>). Common tasks: regression and classification.</p>
+            
+            <p><strong>Simple Explanation:</strong> Imagine you're teaching a child to recognize animals by showing them photos with labels. You show pictures of cats labeled "cat" and dogs labeled "dog." After seeing many examples, the child learns to identify new animals correctly. That's exactly how supervised learning works - we feed the algorithm tons of examples with correct answers until it can make accurate predictions on new, unseen data.</p>
+            
+            <p><strong>Diagram Breakdown:</strong> The supervised learning diagram reveals the core training loop. On the left, you see labeled training data - pairs of inputs (X) and correct outputs (y). These flow into the "Algorithm Selection" box, which represents the critical choice between different approaches: linear regression for predicting continuous values like house prices, or classification algorithms for discrete categories like spam detection.</p>
+            
+            <p>The "Model Training" phase is where the magic happens - algorithms adjust their internal parameters (weights and biases) to minimize prediction errors on the training data. But here's the crucial part: the "Model Validation" step uses completely separate test data that the model has never seen. This prevents overfitting - when a model memorizes training data but fails on new examples.</p>
+            
+            <p>The feedback arrow from validation back to algorithm selection shows that if performance is poor, you might try a different algorithm, collect more data, or engineer better features. The final "Predictions on New Data" represents deployment, where your trained model makes real-world predictions.</p>
+        </div>
+        <div>
+            <figure class="image-container" data-visual-id="supervised-learning">
+                <img src="../assets/02-machine-learning-fundamentals/images/supervised-learning.svg" alt="Supervised learning workflow showing labeled training data (input features X paired with target outputs y) feeding into algorithms like linear regression for continuous predictions and classification for discrete categories, with model validation using test data to measure accuracy." loading="lazy" decoding="async" style="max-width:100%;height:auto;" />
+                <div class="image-caption">Supervised Learning: Learning from Labeled Examples</div>
+            </figure>
+        </div>
+    </div>
+    </div>
+    
+    <div class="paradigm-section">
+    <h4>Unsupervised Learning</h4>
+    <div class="two-column-layout">
+        <div>
+            <p><strong>Unsupervised Learning</strong>: Discover hidden structure in unlabeled data. Common tasks: clustering and dimensionality reduction.</p>
+            <p><strong>Simple Explanation:</strong> Think of organizing a messy drawer without knowing what categories to use. You'd naturally group similar items together - maybe all the batteries in one corner, cables in another. Unsupervised learning does this with data - it finds natural groupings and patterns without being told what to look for.</p>
+            
+            <p><strong>Diagram Deep Dive:</strong> The unsupervised learning diagram shows two main discovery paths. Starting with unlabeled data (notice no target labels), the algorithm must find hidden structure on its own. The clustering branch (top path) groups similar data points together - imagine customer segmentation where you discover distinct buying patterns without knowing customer types beforehand.</p>
+            
+            <p>K-Means clustering works by iteratively moving cluster centers to minimize the distance between points and their assigned centers. The algorithm doesn't know what these clusters represent - it might discover "young tech enthusiasts," "budget-conscious families," and "premium buyers" in shopping data, but you interpret these patterns afterward.</p>
+            
+            <p>The dimensionality reduction branch (bottom path) compresses high-dimensional data while preserving important relationships. Principal Component Analysis (PCA) finds the directions of maximum variance in your data - like discovering that in a dataset about cars, most variation comes from "performance vs. economy" and "size vs. efficiency" axes. This is crucial for visualization (reducing 100 features to 2D plots) and noise reduction.</p>
+        </div>
+        <div>
+            <figure class="image-container" data-visual-id="unsupervised-learning">
+                <img src="../assets/02-machine-learning-fundamentals/images/unsupervised-learning.svg" alt="Unsupervised learning process showing unlabeled data being analyzed to discover hidden patterns through clustering algorithms that group similar data points and dimensionality reduction techniques that compress data while preserving important relationships." loading="lazy" decoding="async" style="max-width:100%;height:auto;" />
+                <div class="image-caption">Unsupervised Learning: Discovering Hidden Patterns</div>
+            </figure>
+        </div>
+    </div>
+    </div>
+    
+    <div class="paradigm-section">
+    <h4>Semi-Supervised Learning</h4>
+    <div class="two-column-layout">
+        <div>
+            <p><strong>Semi-Supervised Learning</strong>: Combines a small set of labeled data with a larger set of unlabeled data to improve learning performance. It leverages limited high-quality labels along with abundant unlabeled data.</p>
+            <p><strong>Simple Explanation:</strong> Imagine you know a few key words in a new language and use surrounding conversation context to understand additional phrases. That's semi-supervised learning.</p>
+            
+            <p><strong>Diagram Analysis:</strong> The semi-supervised diagram shows the power of combining limited labeled data with abundant unlabeled data. On the left, you see a small set of labeled examples (expensive to obtain - think medical diagnoses requiring expert doctors). In the middle, there's a much larger pool of unlabeled data (cheap to collect - like X-ray images without diagnoses).</p>
+            
+            <p>The algorithm uses the labeled examples to learn initial patterns, then applies these patterns to the unlabeled data to generate "pseudo-labels." These predictions on unlabeled data help the model understand the overall data distribution. For example, if labeled data shows that certain pixel patterns indicate tumors, the algorithm can identify similar patterns in unlabeled X-rays and use this expanded dataset for better training. The key insight: unlabeled data provides valuable information about the data's structure, even without explicit labels.</p>
+        </div>
+        <div>
+            <figure class="image-container" data-visual-id="semi-supervised-learning">
+                <img src="../assets/02-machine-learning-fundamentals/images/semi-supervised-learning.svg" alt="Diagram for semi-supervised learning illustrating the combination of labeled and unlabeled data." loading="lazy" decoding="async" style="max-width:100%;height:auto;" />
+                <div class="image-caption">Semi-Supervised Learning: Merging limited labels with abundant data</div>
+            </figure>
+        </div>
+    </div>
+    </div>
+
+    <div class="paradigm-section">
+    <h4>Self-Supervised Learning</h4>
+    <div class="two-column-layout">
+        <div>
+            <p><strong>Self-Supervised Learning</strong>: Utilizes the inherent structure of data to generate pseudo-labels, enabling model training without manual annotation. This approach allows the model to create its own supervisory signals from the data itself.</p>
+            <p><strong>Simple Explanation:</strong> Imagine completing a puzzle by predicting missing pieces based solely on the surrounding context. Self-supervised learning teaches models to fill in the blanks, learning useful representations without needing explicit labels.</p>
+            
+            <p><strong>Diagram Exploration:</strong> The self-supervised learning diagram shows how algorithms create their own learning objectives from data structure. The process starts with complete data, then artificially creates tasks by masking or corrupting parts of it. For text, this might mean predicting missing words in sentences ("The cat sat on the ___"). For images, it could involve predicting rotated image orientations or colorizing grayscale photos.</p>
+            
+            <p>The genius lies in the feedback loop: the model generates pseudo-labels from the data itself, trains on these self-created tasks, then uses learned representations for downstream tasks. This approach powers modern language models like GPT, which learn rich text representations by predicting next words. The model never sees explicit labels like "this is happy text" but learns language patterns that later help with sentiment analysis, translation, and other tasks.</p>
+        </div>
+        <div>
+            <figure class="image-container" data-visual-id="self-supervised-learning">
+                <img src="../assets/02-machine-learning-fundamentals/images/self-supervised-learning.svg" alt="Self-supervised learning illustration showing a model predicting missing parts of data using its own generated labels." loading="lazy" decoding="async" style="max-width:100%;height:auto;" />
+                <div class="image-caption">Self-Supervised Learning: Extracting supervision from data itself</div>
+            </figure>
+        </div>
+    </div>
+    </div>
+
+    <div class="paradigm-section">
+    <h4>Reinforcement Learning</h4>
+    <div class="two-column-layout">
+        <div>
+            <p><strong>Reinforcement Learning</strong>: An agent interacts with an environment and learns to take actions that maximize cumulative reward based on feedback. This paradigm emphasizes trial and error, balancing exploration and exploitation.</p>
+            <p><strong>Simple Explanation:</strong> Think of training a pet by giving treats when it performs well and withholding rewards when it doesn't. Over time, the pet figures out the right actions that lead to treats. Reinforcement learning works similarly—guiding an AI agent to learn optimal behaviors through rewards and penalties.</p>
+            
+            <p><strong>Diagram Mechanics:</strong> The reinforcement learning diagram illustrates the continuous interaction loop between an agent and its environment. The agent starts in some state (like a game position or robot location), chooses an action based on its current policy (strategy), and receives both a new state and a reward signal from the environment.</p>
+            
+            <p>The key insight is the temporal nature: rewards might be delayed (you only win the chess game after many moves), so the agent must learn which early actions contribute to later success. The agent maintains a value function estimating future rewards from each state and a policy deciding which actions to take. Through trial and error across many episodes, the agent discovers optimal strategies - like a video game AI learning that certain move sequences lead to higher scores.</p>
+            
+            <p>The feedback loop shows continuous learning: each action provides information about the environment, helping refine both value estimates and policy decisions. This approach excels in interactive environments where the correct action depends on context and long-term consequences.</p>
+        </div>
+        <div>
+            <figure class="image-container" data-visual-id="reinforcement-learning-new">
+                <img src="../assets/02-machine-learning-fundamentals/images/reinforcement-learning.svg" alt="Reinforcement learning diagram showing an agent interacting with its environment to maximize rewards." loading="lazy" decoding="async" style="max-width:100%;height:auto;" />
+                <div class="image-caption">Reinforcement Learning: Learning via interactive feedback loops</div>
+            </figure>
+        </div>
+    </div>
+    </div>
+
+    <div class="code-block">
+        <pre><code class="language-python"># Supervised example: train/test split with scikit-learn
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+model = LinearRegression().fit(X_train, y_train)
+accuracy = model.score(X_test, y_test)
+print(f"R^2 on test set: {accuracy:.2f}")</code></pre>
+    </div>
+
+
+    <h3>Practical Applications &amp; Best Practices</h3>
+    <ul>
+        <li>Choose supervised methods for prediction tasks with quality labels</li>
+        <li>Use clustering to explore data before labeling or feature selection</li>
+        <li>Apply reinforcement learning for decision-making problems with feedback loops</li>
+    </ul>
+
+    <hr class="section-divider">
+
+    <h2 id="core-algorithms">Section 2: Core Algorithms</h2>
+    
+    <div class="section-intro">
+        Understanding the building blocks: from simple linear relationships to complex ensemble methods that power modern ML applications.
+    </div>
+    
+    <figure class="image-container" data-visual-id="algorithm-pipeline">
+        <img src="../assets/02-machine-learning-fundamentals/images/algorithm-pipeline.svg" alt="Algorithm training pipeline showing the flow from training data through feature extraction, algorithm selection (linear regression, decision trees, random forest), optimization techniques (gradient descent, split criteria, bootstrap sampling), model validation, overfitting detection, regularization feedback loop, and final model deployment for predictions." loading="lazy" decoding="async" width="653" height="1350" style="max-width:100%;height:auto;" />
+        <div class="image-caption">Algorithm Training Pipeline</div>
+    </figure>
+    
+    <p><strong>Pipeline Deep Dive:</strong> This algorithm training pipeline reveals the intricate decision-making process behind successful ML projects. Starting with training data, the feature extraction phase transforms raw inputs into algorithm-friendly formats - scaling numerical values, encoding categorical variables, and creating interaction terms.</p>
+    
+    <p>The algorithm selection stage shows three paths: Linear Regression uses gradient descent optimization to find the best-fitting line by iteratively adjusting weights to minimize prediction errors. Decision Trees employ split criteria (like information gain) to recursively partition data into homogeneous groups. Random Forest combines multiple trees through bootstrap sampling - training each tree on different data subsets and averaging their predictions for robustness.</p>
+    
+    <p>The validation stage includes overfitting detection - if training accuracy is much higher than validation accuracy, your model memorized rather than learned. The regularization feedback loop addresses this by adding penalty terms that prevent overly complex models. This entire pipeline emphasizes that algorithm choice depends on your data characteristics, interpretability needs, and performance requirements.</p>
+    
+    <h3>Storytelling Opening</h3>
+    <p>Imagine fitting a curve through scattered points on a graph; you want it to capture the trend without swerving wildly for every outlier. That balance is at the heart of core ML algorithms.</p>
+
+    <h3>Technical Explanation</h3>
+    <div class="algorithm-card">
+        <h4>Linear & Logistic Regression</h4>
+        <p><strong>Linear Regression</strong>: Fit a line (or hyperplane) by minimizing mean squared error.</p>
+        <p><strong>Logistic Regression</strong>: Binary classification using the logistic function to model probabilities.</p>
+    </div>
+    
+    <div class="algorithm-card">
+        <h4>Tree-Based Methods</h4>
+        <p><strong>Decision Trees & Random Forests</strong>: Partition feature space into regions; ensemble methods improve robustness.</p>
+    </div>
+    
+    <div class="algorithm-card">
+        <h4>Clustering</h4>
+        <p><strong>K-Means Clustering</strong>: Partition data into <code>k</code> clusters by minimizing within-cluster variance.</p>
+    </div>
+
+    <div class="code-block">
+        <pre><code class="language-python"># K-Means clustering example
+from sklearn.cluster import KMeans
+import numpy as np
+
+data = np.random.randn(100, 2)
+km = KMeans(n_clusters=3, random_state=42).fit(data)
+labels = km.predict(data)
+print(f"Cluster centers:\n{km.cluster_centers_}")</code></pre>
+    </div>
+    <h3>Best Practices</h3>
+    <ul>
+        <li>Regularize linear models (L1/L2) to prevent overfitting</li>
+        <li>Ensemble multiple trees (Random Forest) for stability</li>
+        <li>Initialize cluster centers multiple times for K-Means to avoid poor local minima</li>
+    </ul>
+    <hr class="section-divider">
+    <h2 id="preprocessing-feature-engineering">Section 3: Preprocessing &amp; Feature Engineering</h2>
+    
+    <div class="section-intro">
+        The foundation of successful ML: transforming raw, messy data into clean, meaningful features that algorithms can learn from effectively.
+    </div>
+    
+    <h3>Storytelling Opening</h3>
+    <p>Raw data is like unrefined ore; you need to clean and process it before extracting gold. Preprocessing and feature engineering transform messy inputs into meaningful signals.</p>
+
+    <h3>Technical Explanation</h3>
+    <ul>
+        <li><strong>Scaling</strong>: Standardize numerical features to zero mean and unit variance.</li>
+        <li><strong>Encoding</strong>: Convert categorical variables using one-hot or target encoding.</li>
+        <li><strong>Feature Selection</strong>: Remove low-variance or correlated features.</li>
+    </ul>
+
+    <div class="code-block">
+        <pre><code class="language-python">from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.pipeline import Pipeline
+
+num_feats = ['age', 'income']
+cat_feats = ['region']
+preprocessor = ColumnTransformer([
+    ('num', StandardScaler(), num_feats),
+    ('cat', OneHotEncoder(), cat_feats)
+])
+pipeline = Pipeline([('prep', preprocessor), ('clf', RandomForestClassifier())])
+pipeline.fit(X_train, y_train)</code></pre>
+    </div>
+    <h3>Practical Tips</h3>
+    <ul>
+        <li>Handle missing values before scaling or encoding</li>
+        <li>Use Pipeline to avoid data leakage during cross-validation</li>
+        <li>Engineer domain-specific features to boost model performance</li>
+    </ul>
+
+    <hr class="section-divider">
+
+    <h2 id="model-evaluation">Section 4: Model Evaluation &amp; Validation</h2>
+    
+    <div class="section-intro">
+        Ensuring your models work reliably in the real world: rigorous testing methodologies that prevent costly deployment failures.
+    </div>
+    
+    <h3>Storytelling Opening</h3>
+    <p>You wouldn’t release a product without QA testing. Similarly, ML models require rigorous evaluation to ensure they generalize beyond training data.</p>
+
+    <h3>Technical Explanation</h3>
+    <ul>
+        <li><strong>Train/Validation/Test Split</strong>: Separate data for training, hyperparameter tuning, and final evaluation.</li>
+        <li><strong>Cross-Validation</strong>: K-fold splitting to average performance and reduce variance.</li>
+        <li><strong>Metrics</strong>: MSE for regression, accuracy/F1-score for classification.</li>
+    </ul>
+
+    <div class="code-block">
+        <pre><code class="language-python">from sklearn.model_selection import cross_val_score
+scores = cross_val_score(model, X_train, y_train, cv=5, scoring='f1')
+print(f"Mean F1-score: {scores.mean():.2f}")</code></pre>
+    </div>
+    <hr class="section-divider">
+
+    <h2 id="conclusion">Conclusion</h2>
+    <p>Machine learning shifts the paradigm from explicit programming to data-driven model learning. In this article, you’ve:</p>
+    <ul>
+        <li>Explored supervised, unsupervised, and reinforcement learning paradigms</li>
+        <li>Reviewed core algorithms: regression, classification, clustering, and ensembles</li>
+        <li>Learned preprocessing and feature engineering best practices</li>
+        <li>Understood robust evaluation techniques including cross-validation and proper metrics</li>
+    </ul>
+    <p>As you embark on your ML projects, remember: data quality is paramount, and thorough validation ensures reliable deployment. Next, dive into <a href="./03-neural-network-revolution.html"><strong>Article 3: Neural Network Revolution: How Backpropagation Changed Everything</strong></a> to explore the algorithms that power deep learning breakthroughs.</p>
+
+    <div class="next-steps">
+        <h2>What's Next?</h2>
+        <ul>
+            <li>Apply these fundamentals by training a classifier on your own dataset, using pipelines to streamline workflows.</li>
+            <li>Experiment with hyperparameter tuning using <code>GridSearchCV</code> or <code>Optuna</code> for model optimization.</li>
+            <li>Visualize feature importances to gain insights into your model’s decision process.</li>
+            <li>Proceed to <strong>Article 3</strong> to learn how backpropagation revolutionized deep learning.</li>
+        </ul>
+    </div>
+
+    <div class="further-reading">
+        <h2>Further Reading</h2>
+        <ul>
+            <li>Tom Mitchell, "Machine Learning", 1997.</li>
+            <li>Pedregosa et al., "scikit-learn: Machine Learning in Python", 2011.</li>
+            <li>Bishop, C.M., "Pattern Recognition and Machine Learning", 2006.</li>
+            <li>Han, Kamber, &amp; Pei, "Data Mining: Concepts and Techniques", 2011.</li>
+            <li>Sculley et al., "Hidden Technical Debt in Machine Learning Systems", 2015.</li>
+        </ul>
+    </div>
+</article>
+
+<!-- Image Modal -->
+<div id="imageModal" class="image-modal">
+    <span class="close-modal">&times;</span>
+    <img class="modal-content" id="modalImage">
+</div>
+
+<script>
+// Image modal functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    const closeBtn = document.querySelector('.close-modal');
+    
+    // Add click event to all images in image containers
+    document.querySelectorAll('.image-container img').forEach(function(img) {
+        img.addEventListener('click', function() {
+            modal.classList.add('show');
+            modalImg.src = this.src;
+            modalImg.alt = this.alt;
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        });
+    });
+    
+    // Close modal when clicking the X
+    closeBtn.addEventListener('click', closeModal);
+    
+    // Close modal when clicking outside the image
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('show')) {
+            closeModal();
+        }
+    });
+    
+    function closeModal() {
+        modal.classList.add('fade-out');
+        setTimeout(function() {
+            modal.classList.remove('show', 'fade-out');
+            document.body.style.overflow = ''; // Restore scrolling
+        }, 300);
+    }
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+

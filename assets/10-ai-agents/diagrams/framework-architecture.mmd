@@ -1,0 +1,60 @@
+graph TB
+    subgraph "🤖 Microsoft AutoGen"
+        direction TB
+        AG1["💬 Conversable Agents<br/>UserProxy, Assistant, Code Executor"]
+        AG2["🎭 Group Chat Manager<br/>Turn Management & Routing"]
+        AG3["💻 Code Execution Environment<br/>Docker, Local, Cloud"]
+        AG1 --> AG2
+        AG2 --> AG3
+    end
+    
+    subgraph "🦜 LangChain Ecosystem"
+        direction TB
+        LC1["📊 LangGraph<br/>State-based Agent Workflows"]
+        LC2["🧠 State Management<br/>Persistent Context & Memory"]
+        LC3["🔧 Tool Integration<br/>400+ Pre-built Connectors"]
+        LC1 --> LC2
+        LC2 --> LC3
+    end
+    
+    subgraph "⚡ Microsoft Semantic Kernel"
+        direction TB
+        SK1["🧠 Kernel Runtime<br/>Plugin Orchestration Engine"]
+        SK2["🔌 Plugin Ecosystem<br/>Skills & Semantic Functions"]
+        SK3["📋 Planner Components<br/>Sequential & Action Planners"]
+        SK1 --> SK2
+        SK2 --> SK3
+    end
+    
+    subgraph "☁️ Azure AI Foundry"
+        direction TB
+        AZ1["🚀 Agent Service<br/>Managed Agent Runtime"]
+        AZ2["🎯 Model Hub<br/>GPT-4, Claude, Custom Models"]
+        AZ3["🔒 Enterprise Security<br/>RBAC, Compliance, Monitoring"]
+        AZ1 --> AZ2
+        AZ2 --> AZ3
+    end
+    
+    %% Cross-framework connections
+    AG1 -.->|"Can integrate with"| LC3
+    LC1 -.->|"Can use"| SK2
+    SK1 -.->|"Deployable on"| AZ1
+    
+    %% Styling
+    style AG2 fill:#e3f2fd,stroke:#1565c0,stroke-width:3px
+    style LC2 fill:#e8f5e8,stroke:#2e7d32,stroke-width:3px
+    style SK2 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px
+    style AZ2 fill:#fff3e0,stroke:#f57c00,stroke-width:3px
+    
+    %% Sub-component styling
+    style AG1 fill:#e1f5fe,stroke:#0277bd,stroke-width:1px
+    style AG3 fill:#e1f5fe,stroke:#0277bd,stroke-width:1px
+    
+    style LC1 fill:#e0f2e1,stroke:#388e3c,stroke-width:1px
+    style LC3 fill:#e0f2e1,stroke:#388e3c,stroke-width:1px
+    
+    style SK1 fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    style SK3 fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    
+    style AZ1 fill:#fff8e1,stroke:#ff8f00,stroke-width:1px
+    style AZ3 fill:#fff8e1,stroke:#ff8f00,stroke-width:1px

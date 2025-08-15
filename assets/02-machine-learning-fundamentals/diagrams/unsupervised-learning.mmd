@@ -1,0 +1,32 @@
+graph TD
+    A[Unlabeled Data<br/>Features X only] --> B{Exploratory Analysis}
+    
+    B --> C[Clustering Algorithms]
+    B --> D[Dimensionality Reduction]
+    
+    C --> E[K-Means<br/>Hierarchical Clustering]
+    C --> F[DBSCAN<br/>Gaussian Mixture]
+    
+    D --> G[PCA<br/>Principal Components]
+    D --> H[t-SNE<br/>UMAP Visualization]
+    
+    E --> I[Discover Groups<br/>Natural Clusters]
+    F --> I
+    
+    G --> J[Compress Data<br/>Reduce Features]
+    H --> K[Visualize Patterns<br/>2D/3D Projection]
+    
+    I --> L[Pattern Recognition<br/>Hidden Structure]
+    J --> L
+    K --> L
+    
+    L --> M[Insights & Understanding<br/>Data Exploration]
+    L --> N[Feature Engineering<br/>Preprocessing]
+    
+    style A fill:#fff3e0
+    style I fill:#e8f5e8
+    style J fill:#e8f5e8
+    style K fill:#e8f5e8
+    style L fill:#f3e5f5
+    style M fill:#e1f5fe
+    style N fill:#e1f5fe

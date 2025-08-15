@@ -1,0 +1,41 @@
+{
+  "article": 4,
+  "slug": "04-computer-vision-breakthrough",
+  "visuals": [
+    {
+      "id": "cnn-evolution-timeline",
+      "source": "diagrams/cnn-evolution-timeline.mmd",
+      "alt": "Timeline diagram showing the evolution of convolutional neural network architectures from LeNet-5 to EfficientNet, highlighting key milestones such as VGGNet, ResNet, and their impact on computer vision accuracy and depth.",
+      "placement": "Introduction/Section 1: Evolution of CNN architectures",
+      "caption": "Evolution of CNN Architectures"
+    },
+    {
+      "id": "cnn-architecture",
+      "source": "diagrams/cnn-architecture.mmd",
+      "alt": "High-level architecture diagram of a convolutional neural network, illustrating convolutional layers, activation functions, pooling layers, and fully connected layers, with clear labeling and flow for visual understanding.",
+      "placement": "Section 2: Anatomy of a Convolutional Neural Network",
+      "caption": "CNN Architecture Overview"
+    },
+    {
+      "id": "convolutional-workflow",
+      "source": "diagrams/convolutional-workflow.mmd",
+      "alt": "Workflow diagram showing the operations within a convolutional layer, including kernel application, feature map generation, activation, and pooling, emphasizing the transformation of input images into learned features.",
+      "placement": "Section 2: Workflow of convolutional layer operations",
+      "caption": "Convolutional Layer Workflow"
+    },
+    {
+      "id": "transfer-learning-workflow",
+      "source": "diagrams/transfer-learning-workflow.mmd",
+      "alt": "Flowchart illustrating the transfer learning process for CNNs, from loading pre-trained weights to fine-tuning on target data, including data augmentation and optimizer strategies for improved generalization.",
+      "placement": "Section 3: Transfer learning workflow for fine-tuning CNNs",
+      "caption": "Transfer Learning Workflow"
+    },
+    {
+      "id": "deployment-pipeline",
+      "source": "diagrams/deployment-pipeline.mmd",
+      "alt": "Diagram of the deployment pipeline from model training to edge inference, showing stages such as model optimization, quantization, and deployment to real-world applications like autonomous vehicles and medical AI.",
+      "placement": "Section 4: Deployment pipeline from model training to edge inference",
+      "caption": "Model Deployment Pipeline"
+    }
+  ]
+}

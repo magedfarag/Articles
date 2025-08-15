@@ -1,0 +1,43 @@
+graph TD
+    A[Agent] --> B[Action]
+    B --> C[Environment]
+    
+    C --> D[State Observation]
+    C --> E[Reward Signal]
+    
+    D --> F[State Processing<br/>Feature Extraction]
+    E --> G[Reward Processing<br/>Value Assessment]
+    
+    F --> H[Policy Network<br/>Decision Making]
+    G --> H
+    
+    H --> I{Action Selection}
+    I --> J[Exploration<br/>Try New Actions]
+    I --> K[Exploitation<br/>Use Best Known Actions]
+    
+    J --> B
+    K --> B
+    
+    L[Learning Loop] --> M[Update Policy<br/>Q-Learning, Policy Gradient]
+    G --> M
+    F --> M
+    
+    M --> N[Improved Policy<br/>Better Decision Making]
+    N --> H
+    
+    O[Goal: Maximize<br/>Cumulative Reward] --> P[Optimal Policy<br/>Best Strategy]
+    
+    style A fill:#e1f5fe
+    style C fill:#fff3e0
+    style D fill:#e8f5e8
+    style E fill:#ffebee
+    style H fill:#f3e5f5
+    style P fill:#e8f5e8
+    
+    classDef actionClass fill:#fff3cd,stroke:#856404
+    classDef rewardClass fill:#ffebee,stroke:#c62828
+    classDef learningClass fill:#e8f5e8,stroke:#2e7d32
+    
+    class B,J,K actionClass
+    class E,G,O rewardClass
+    class M,N,P learningClass

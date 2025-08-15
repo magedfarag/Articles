@@ -1,0 +1,128 @@
+{
+  "article": 10,
+  "slug": "10-ai-agents",
+  "version": 2,
+  "visuals": [
+    {
+      "id": "agent-decision-loop",
+      "source": "diagrams/agent-decision-loop.mmd",
+      "alt": "Circular flowchart depicting the continuous agent decision-making process from perception to action and feedback",
+      "placement": "H2: Introduction to AI Agents",
+      "caption": "Agent Decision Loop",
+      "checksum": "3d3cdb8d1d28e84c81902515f524b590c703f8aa9ccb35b2280e8e095caaf068",
+      "format": "svg",
+      "complexity": "high",
+      "lastUpdated": "2025-08-12T03:52:40"
+    },
+    {
+      "id": "agent-spectrum-comparison",
+      "source": "diagrams/agent-spectrum-comparison.mmd",
+      "alt": "Comparison chart showing increasing autonomy levels from basic tool use to full autonomous operation",
+      "placement": "H2: The Agent Spectrum",
+      "caption": "Agent Spectrum Comparison",
+      "checksum": "e540443054eac6cbb50d1cc736d2dcbb450b81bf4d6f212c30f7f9e42fdedc12",
+      "format": "svg",
+      "complexity": "high",
+      "lastUpdated": "2025-08-12T03:52:40"
+    },
+    {
+      "id": "design-patterns-overview",
+      "source": "diagrams/design-patterns-overview.mmd",
+      "alt": "Architecture diagram showing four key agentic design patterns and their interaction flows",
+      "placement": "H2: Agentic Design Patterns",
+      "caption": "Agentic Design Patterns Architecture",
+      "checksum": "31605cc9342e10360c0b6b19276f852980168d3ec753dbe7b23ede064314789f",
+      "format": "svg",
+      "complexity": "high",
+      "lastUpdated": "2025-08-12T03:52:40"
+    },
+    {
+      "id": "framework-architecture",
+      "source": "diagrams/framework-architecture.mmd",
+      "alt": "Architecture comparison showing different frameworks' approaches to agent orchestration and communication patterns",
+      "placement": "H3: Framework Comparison",
+      "caption": "Agent Framework Architecture Comparison",
+      "checksum": "5d29f1b0de94347b4b0370e571c1cd06dde192a918ba4ae79c1cf2549d32bd2c",
+      "format": "svg",
+      "complexity": "high",
+      "lastUpdated": "2025-08-12T03:52:40"
+    },
+    {
+      "id": "azure-foundry-architecture",
+      "source": "diagrams/azure-foundry-architecture.mmd",
+      "alt": "Enterprise architecture diagram depicting Azure AI Foundry's security, integration, and governance layers",
+      "placement": "H2: Enterprise-Ready Agent Deployment",
+      "caption": "Azure AI Foundry Enterprise Architecture",
+      "checksum": "b1b55151e447d36a96c79064b5779cc61022e578411d53a6c0ed8475d21f474e",
+      "format": "svg",
+      "complexity": "high",
+      "lastUpdated": "2025-08-12T03:52:40"
+    },
+    {
+      "id": "memory-architecture",
+      "source": "diagrams/memory-architecture.mmd",
+      "alt": "Architecture diagram showing how AI agents integrate different types of memory systems for enhanced performance",
+      "placement": "H2: Advanced Agent Capabilities",
+      "caption": "Agent Memory Systems Architecture",
+      "checksum": "949a64295dc93367112f997764d55e0d3f4dca665949a95d3b511c6de97c3f48",
+      "format": "svg",
+      "complexity": "medium",
+      "lastUpdated": "2025-08-12T03:52:40"
+    },
+    {
+      "id": "real-time-interaction",
+      "source": "diagrams/real-time-interaction.mmd",
+      "alt": "Flowchart depicting how AI agents process and respond to real-time multimodal user interactions",
+      "placement": "H3: Real-Time Interactions",
+      "caption": "Real-Time Agent Interaction Flow",
+      "checksum": "54e99d74d09d6f4c29a6c6d33fb806668e5e0398372e12aab6a39d210bd2fec8",
+      "format": "svg",
+      "complexity": "medium",
+      "lastUpdated": "2025-08-12T03:52:40"
+    },
+    {
+      "id": "tool-discovery-workflow",
+      "source": "diagrams/tool-discovery-workflow.mmd",
+      "alt": "Process diagram depicting how AI agents automatically discover, evaluate, and integrate new tools in their environment",
+      "placement": "H2: Practical Implementation Guidance",
+      "caption": "Dynamic Tool Discovery Workflow",
+      "checksum": "f1d37b1166da76d17beaa9c8b780ff04cc7079ad2e277b27e623116273aa21bb",
+      "format": "svg",
+      "complexity": "high",
+      "lastUpdated": "2025-08-12T03:52:40"
+    },
+    {
+      "id": "implementation-roadmap",
+      "source": "diagrams/implementation-roadmap.mmd",
+      "alt": "Implementation roadmap showing progression from basic agent setup to enterprise-ready deployment",
+      "placement": "H3: Implementation Roadmap",
+      "caption": "Agent Implementation Roadmap",
+      "checksum": "da134ff4f177088c4a0f35329f0d44d61b0bcaee6a8df917577a78f2e04abd9c",
+      "format": "svg",
+      "complexity": "medium",
+      "lastUpdated": "2025-08-12T03:52:40"
+    },
+    {
+      "id": "workflow-timeline",
+      "source": "diagrams/workflow-timeline.mmd",
+      "alt": "Gantt chart showing how different agents coordinate and execute tasks in parallel and sequence",
+      "placement": "H3: Multi-Agent Coordination",
+      "caption": "Agentic Workflow Execution Timeline",
+      "checksum": "03534874dab36032f7edc325f890612be493a136a017aeef53971922a7113593",
+      "format": "svg",
+      "complexity": "medium",
+      "lastUpdated": "2025-08-12T03:52:40"
+    },
+    {
+      "id": "deployment-checklist",
+      "source": "diagrams/deployment-checklist.mmd",
+      "alt": "Deployment checklist flowchart showing essential steps for enterprise agent implementation",
+      "placement": "H2: Conclusion",
+      "caption": "Enterprise Agent Deployment Checklist",
+      "checksum": "7ef2831bf28dd441f29bae5bd3eed02b49e981987505a54263df10c5fc6cf7a7",
+      "format": "svg",
+      "complexity": "medium",
+      "lastUpdated": "2025-08-12T03:52:40"
+    }
+  ]
+}

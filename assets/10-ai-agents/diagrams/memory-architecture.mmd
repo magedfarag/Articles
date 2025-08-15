@@ -1,0 +1,67 @@
+graph TB
+    subgraph "🧠 Working Memory"
+        direction TB
+        WM1["📍 Current Context<br/>Active conversation<br/>Immediate goals"]
+        WM2["🎯 Active Goals<br/>Current objectives<br/>Priority tasks"]
+        WM3["🔧 Immediate Tools<br/>Available functions<br/>Active sessions"]
+    end
+    
+    subgraph "📚 Episodic Memory"
+        direction TB
+        EM1["💬 Conversation History<br/>Interaction logs<br/>User patterns"]
+        EM2["📊 Task Outcomes<br/>Success/failure records<br/>Performance metrics"]
+        EM3["👤 User Preferences<br/>Learned behaviors<br/>Context patterns"]
+    end
+    
+    subgraph "🗂️ Semantic Memory"
+        direction TB
+        SM1["📖 Domain Knowledge<br/>Facts & concepts<br/>World understanding"]
+        SM2["⚙️ Tool Capabilities<br/>Function signatures<br/>Usage patterns"]
+        SM3["📋 Procedures<br/>Workflows & templates<br/>Best practices"]
+    end
+    
+    subgraph "🔄 Memory Management"
+        direction TB
+        MM1["🔍 Retrieval System<br/>Vector search<br/>Semantic matching"]
+        MM2["🔄 Consolidation Process<br/>Pattern extraction<br/>Knowledge synthesis"]
+        MM3["🗑️ Forgetting Mechanism<br/>Relevance scoring<br/>Memory cleanup"]
+    end
+    
+    %% Memory system connections
+    WM1 <--> MM1
+    WM2 <--> MM1
+    WM3 <--> MM1
+    
+    EM1 <--> MM1
+    EM2 <--> MM1
+    EM3 <--> MM1
+    
+    SM1 <--> MM1
+    SM2 <--> MM1
+    SM3 <--> MM1
+    
+    %% Management process flow
+    MM1 --> MM2
+    MM2 --> MM3
+    MM3 -.->|"Cleanup feedback"| MM1
+    
+    %% Cross-memory interactions
+    WM1 -.->|"Contextualizes"| EM1
+    EM2 -.->|"Informs"| WM2
+    SM2 -.->|"Enables"| WM3
+    
+    %% Styling
+    style WM1 fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    style WM2 fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    style EM1 fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    style EM2 fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    style SM1 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style SM2 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style MM1 fill:#fff3e0,stroke:#f57c00,stroke-width:3px
+    
+    %% Secondary styling
+    style WM3 fill:#e1f5fe,stroke:#0277bd,stroke-width:1px
+    style EM3 fill:#e0f2e1,stroke:#388e3c,stroke-width:1px
+    style SM3 fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    style MM2 fill:#fff8e1,stroke:#ff8f00,stroke-width:2px
+    style MM3 fill:#fff8e1,stroke:#ff8f00,stroke-width:2px

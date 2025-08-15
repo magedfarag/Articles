@@ -1,0 +1,11 @@
+flowchart LR
+  X[Input token embeddings + positional encodings] --> MSA[Multi-Head Self-Attention]
+  MSA --> ADD1[Add]
+  ADD1 --> NORM1[LayerNorm]
+  NORM1 --> FFN[Position-wise Feed Forward]
+  FFN --> ADD2[Add]
+  ADD2 --> NORM2[LayerNorm]
+  NORM2 --> Y[Layer output]
+
+  classDef block fill:#eef,stroke:#345,stroke-width:1.2px;
+  class MSA,FFN block;

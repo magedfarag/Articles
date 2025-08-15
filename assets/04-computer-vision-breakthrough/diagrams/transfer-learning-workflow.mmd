@@ -1,0 +1,8 @@
+flowchart TD
+    Pretrained[Pre-trained CNN Model] --> Load[Load Weights]
+    Load --> Augment[Data Augmentation]
+    Augment --> FineTune[Fine-Tune on Target Data]
+    FineTune --> Optimize[Optimizer Strategies]
+    Optimize --> Output[Trained Model]
+    style Pretrained fill:#e1f5fe,stroke:#3498db,stroke-width:2px
+    style Output fill:#f8f9fa,stroke:#34495e,stroke-width:2px

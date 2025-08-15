@@ -1,0 +1,42 @@
+graph TB
+    subgraph Input["Text Input Layer"]
+        T1["'The bank is by the river'"]
+        T2["'I need to visit the bank'"]
+        T3["'The bank is closed today'"]
+    end
+    
+    subgraph Tokenization["Tokenization & Preprocessing"]
+        TOK1["[CLS] the bank is by the river [SEP]"]
+        TOK2["[CLS] i need to visit the bank [SEP]"]
+        TOK3["[CLS] the bank is closed today [SEP]"]
+        VOCAB["Vocabulary: 30,000 tokens<br/>Subword tokens: ##ing, ##ed"]
+    end
+    
+    subgraph Models["Embedding Models"]
+        STATIC["Static Embeddings<br/>Word2Vec/GloVe<br/>One vector per word"]
+        CONTEXTUAL["Contextual Embeddings<br/>BERT/RoBERTa<br/>Context-dependent vectors"]
+    end
+    
+    subgraph Output["Vector Representations"]
+        V1["Vector A: [0.2, -0.1, 0.8, ...]<br/>dim=768 (financial)"]
+        V2["Vector B: [0.1, 0.3, -0.2, ...]<br/>dim=768 (financial)"]  
+        V3["Vector C: [-0.1, 0.2, 0.9, ...]<br/>dim=768 (riverside)"]
+        
+        COMP["Semantic Comparison<br/>cos(A,B) = 0.89<br/>cos(A,C) = 0.23<br/>cos(B,C) = 0.31"]
+    end
+    
+    T1 --> TOK1
+    T2 --> TOK2  
+    T3 --> TOK3
+    TOK1 --> STATIC
+    TOK2 --> STATIC
+    TOK3 --> STATIC
+    TOK1 --> CONTEXTUAL
+    TOK2 --> CONTEXTUAL
+    TOK3 --> CONTEXTUAL
+    STATIC --> V1
+    CONTEXTUAL --> V2
+    CONTEXTUAL --> V3
+    V1 --> COMP
+    V2 --> COMP
+    V3 --> COMP

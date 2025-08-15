@@ -1,0 +1,31 @@
+flowchart TD
+  subgraph Threat_Modeling[Threat Modeling]
+    TM1[Define threat models]
+    TM2[Identify risk scenarios]
+  end
+  subgraph Adversarial_Testing[Adversarial Testing]
+    AT1[Develop adversarial test cases]
+    AT2[Simulate attacks]
+    AT3[Probe model with edge cases]
+    AT4[Collect results]
+  end
+  subgraph Vulnerability_Reporting[Vulnerability Reporting]
+    VR1[Document findings]
+    VR2[Report vulnerabilities]
+  end
+  subgraph Remediation[Remediation]
+    RM1[Remediate vulnerabilities]
+    RM2[Retest model]
+  end
+  subgraph Compliance_Validation[Compliance Validation]
+    CV1[Audit fixes]
+    CV2[Validate compliance]
+  end
+  TM1 --> TM2 --> AT1 --> AT2 --> AT3 --> AT4 --> VR1 --> VR2 --> RM1 --> RM2 --> CV1 --> CV2
+  AT4 --> VR1
+  VR2 --> RM1
+  RM2 --> CV1
+  CV2 --> TM1
+  AT2 -->|Edge-case feedback| TM2
+  VR1 -->|Governance report| CV1
+  CV2 -->|Continuous improvement| TM1

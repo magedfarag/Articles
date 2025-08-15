@@ -1,0 +1,42 @@
+graph TB
+    subgraph UserLayer["User Interface Layer"]
+        USER["User Question:<br/>'What is the capital of France?'"]
+    end
+    
+    subgraph RetrievalSystem["Retrieval System"]
+        EMBED["Query Encoder<br/>sentence-transformers<br/>all-MiniLM-L6-v2"]
+        QVEC["Query Vector<br/>[0.2, -0.1, 0.7, ...]<br/>dim=384"]
+        
+        subgraph VectorDB["Vector Database"]
+            IDX["FAISS Index<br/>10M+ document chunks<br/>IndexHNSW for speed"]
+            DOCS["Document Store<br/>Wikipedia passages<br/>Company knowledge base<br/>Technical documentation"]
+        end
+        
+        SEARCH["Similarity Search<br/>k=5 top passages<br/>cosine similarity > 0.7"]
+        PASSAGES["Retrieved Passages:<br/>1. 'Paris is the capital...'<br/>2. 'France is a country...'<br/>3. 'French government...'"]
+    end
+    
+    subgraph GenerationSystem["Generation System"]
+        CONTEXT["Context Assembly<br/>Query + Retrieved passages<br/>Token limit: 4096"]
+        LLM["Large Language Model<br/>GPT-3.5/4, T5, BART<br/>Fine-tuned for QA"]
+        PROMPT["Prompt Template:<br/>Context: {passages}<br/>Question: {query}<br/>Answer:"]
+    end
+    
+    subgraph Output["Response Generation"]
+        ANSWER["Generated Answer:<br/>'The capital of France is Paris.<br/>It has been the capital since...'"]
+        SOURCES["Source Attribution<br/>Passage IDs: [1, 3]<br/>Confidence: 0.94"]
+    end
+    
+    USER --> EMBED
+    EMBED --> QVEC
+    QVEC --> SEARCH
+    SEARCH --> IDX
+    IDX --> DOCS
+    SEARCH --> PASSAGES
+    PASSAGES --> CONTEXT
+    USER --> CONTEXT
+    CONTEXT --> PROMPT
+    PROMPT --> LLM
+    LLM --> ANSWER
+    PASSAGES --> SOURCES
+    ANSWER --> SOURCES

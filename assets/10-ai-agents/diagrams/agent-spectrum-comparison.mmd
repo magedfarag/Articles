@@ -1,0 +1,25 @@
+graph LR
+    A["🔧 Level 1: LLM + Tools<br/>Basic Agency<br/><br/>• Direct tool calls<br/>• Simple responses<br/>• No planning"] --> B["🔀 Level 2: Orchestrated Flows<br/>Workflow Agency<br/><br/>• Multi-step workflows<br/>• Chain reasoning<br/>• Conditional logic"]
+    B --> C["🧠 Level 3: Autonomous Agents<br/>Adaptive Agency<br/><br/>• Self-directed planning<br/>• Environmental adaptation<br/>• Learning from feedback"]
+    
+    %% Capability indicators
+    subgraph "Capability Progression"
+        direction TB
+        D["📞 Simple Tool Calls<br/>Calculator, Search, API"]
+        E["🔄 Multi-Step Workflows<br/>Research → Analyze → Report"]  
+        F["🎯 Self-Directed Planning<br/>Goal Decomposition → Execution → Adaptation"]
+    end
+    
+    %% Connect levels to capabilities
+    A -.-> D
+    B -.-> E
+    C -.-> F
+    
+    %% Styling
+    style A fill:#ffebee,stroke:#c62828,stroke-width:3px
+    style B fill:#e8f5e8,stroke:#2e7d32,stroke-width:3px
+    style C fill:#e3f2fd,stroke:#1565c0,stroke-width:3px
+    
+    style D fill:#fce4ec,stroke:#c62828,stroke-width:1px
+    style E fill:#e0f2e1,stroke:#2e7d32,stroke-width:1px
+    style F fill:#e1f5fe,stroke:#1565c0,stroke-width:1px

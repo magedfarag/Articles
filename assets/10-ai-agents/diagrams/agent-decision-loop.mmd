@@ -1,0 +1,17 @@
+graph TD
+    A[Environment Perception] --> B[Reasoning & Planning]
+    B --> C[Tool Selection & Execution]
+    C --> D[Feedback Integration]
+    D --> A
+    
+    %% Styling for better visual appeal
+    style A fill:#e1f5fe,stroke:#0277bd,stroke-width:2px
+    style B fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style C fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+    style D fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    
+    %% Add descriptive labels
+    A -.->|"Sensors, APIs<br/>Data Sources"| A
+    B -.->|"LLM Reasoning<br/>Goal Planning"| B  
+    C -.->|"Function Calls<br/>External Actions"| C
+    D -.->|"Results Analysis<br/>Learning Updates"| D

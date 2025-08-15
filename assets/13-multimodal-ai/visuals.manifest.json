@@ -1,0 +1,52 @@
+{
+  "article": 13,
+  "slug": "13-multimodal-ai",
+  "version": 4,
+  "visuals": [
+    {
+      "id": "fusion-strategies",
+      "source": "diagrams/fusion-strategies.mmd",
+      "alt": "Diagram illustrating early fusion and late fusion strategies in multimodal AI: early fusion concatenates raw features from text, image, and audio before attention layers, while late fusion encodes each modality separately and merges embeddings in higher-level transformer layers. Shows how hybrid models combine both approaches for optimal performance and interpretability.",
+      "placement": "H2: 1. Foundations of Multimodal AI: Unifying Diverse Data",
+      "caption": "Early vs. Late Fusion in Multimodal AI",
+      "complexity": "medium",
+      "lastUpdated": "2025-08-12T10:00:00Z"
+    },
+    {
+      "id": "streamed-inference-pipeline",
+      "source": "diagrams/streamed-inference-pipeline.mmd",
+      "alt": "Flowchart of a streamed inference pipeline for multimodal AI: shows input streams for audio, video, and text processed in sliding windows or micro-batches, with edge acceleration, cloud offloading, and caching of feature embeddings. Highlights asynchronous I/O and non-blocking inference for real-time throughput.",
+      "placement": "H2: 1. Foundations of Multimodal AI: Unifying Diverse Data",
+      "caption": "Streamed Inference Pipeline for Real-Time Multimodal AI",
+      "complexity": "high",
+      "lastUpdated": "2025-08-12T10:00:00Z"
+    },
+    {
+      "id": "multimodal-prompt-engineering",
+      "source": "diagrams/multimodal-prompt-engineering.mmd",
+      "alt": "Diagram showing multimodal prompt engineering: structured tags and templates, adaptive context length, and task-specific prefixes guide the fusion layer focus. Includes example prompt construction for a customer support assistant using image, text, and previous dialog.",
+      "placement": "H2: 1. Foundations of Multimodal AI: Unifying Diverse Data",
+      "caption": "Multimodal Prompt Engineering Workflow",
+      "complexity": "medium",
+      "lastUpdated": "2025-08-12T10:00:00Z"
+    },
+    {
+      "id": "monitoring-and-ethics",
+      "source": "diagrams/monitoring-and-ethics.mmd",
+      "alt": "Diagram of monitoring and ethical safeguards in multimodal AI: shows end-to-end logging, automated drift detection for each modality, and integration of ethical filters and safety layers. Includes flow from input to output with metadata capture and content moderation.",
+      "placement": "H2: 1. Foundations of Multimodal AI: Unifying Diverse Data",
+      "caption": "Monitoring and Ethical Safeguards in Multimodal AI",
+      "complexity": "medium",
+      "lastUpdated": "2025-08-12T10:00:00Z"
+    },
+    {
+      "id": "azure-multimodal-endpoint",
+      "source": "diagrams/azure-multimodal-endpoint.mmd",
+      "alt": "Architecture diagram of deploying a multimodal cognitive services endpoint on Azure: shows integration of text, vision, and audio pipelines, cloud resources, and API endpoints for real-time applications.",
+      "placement": "H2: 5. Enhancements and Azure Integration",
+      "caption": "Azure Multimodal Cognitive Services Endpoint Architecture",
+      "complexity": "medium",
+      "lastUpdated": "2025-08-12T10:00:00Z"
+    }
+  ]
+}

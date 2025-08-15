@@ -1,0 +1,31 @@
+%% Mermaid diagram for Semi-Supervised Learning (Detailed)
+flowchart TD
+    %% Labeled and Unlabeled Data Sources
+    subgraph Labeled_Data [Labeled Data]
+      LD[Labeled Examples]
+    end
+    subgraph Unlabeled_Data [Unlabeled Data]
+      UD[Raw Data]
+    end
+
+    %% Data Processing and Feature Extraction
+    A[Data Preprocessing]
+    F[Feature Extraction]
+    T[Formation of Training Set]
+
+    %% Model Training and Evaluation
+    M[Model Training]
+    V[Validation & Evaluation]
+    P[Prediction]
+
+    %% Data Flow
+    LD --> A
+    UD --> A
+    A --> F
+    F --> T
+    T --> M
+    M --> V
+    V --> P
+
+    %% Highlight unsupervised influence
+    UD -- Learn Structure --> F

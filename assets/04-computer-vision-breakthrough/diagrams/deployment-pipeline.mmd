@@ -1,0 +1,8 @@
+flowchart LR
+    Train[Model Training] --> Optimize[Model Optimization]
+    Optimize --> Quantize[Quantization/Pruning]
+    Quantize --> Deploy[Deployment]
+    Deploy --> Edge[Edge Inference]
+    Edge --> Apps[Real-World Applications]
+    style Train fill:#e1f5fe,stroke:#3498db,stroke-width:2px
+    style Apps fill:#f1f3f4,stroke:#34495e,stroke-width:2px

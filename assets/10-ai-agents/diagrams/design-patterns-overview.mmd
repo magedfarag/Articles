@@ -1,0 +1,49 @@
+graph TB
+    subgraph "🎯 Router Pattern"
+        direction TB
+        R1["📨 Incoming Request"] --> R2["🧠 Intent Classifier<br/>GPT-4/Claude Analysis"]
+        R2 --> R3A["📊 Data Agent"]
+        R2 --> R3B["✍️ Writing Agent"] 
+        R2 --> R3C["🔍 Research Agent"]
+        R2 --> R3D["🧮 Analysis Agent"]
+    end
+    
+    subgraph "🔄 Pipeline Pattern"
+        direction LR
+        P1["📥 Input"] --> P2["🔍 Extract"] --> P3["🔄 Transform"] --> P4["📤 Load/Output"]
+    end
+    
+    subgraph "👥 Multi-Agent Pattern"
+        direction TB
+        M1["🎭 Agent 1<br/>Researcher"] <--> M2["📢 Message Bus<br/>Coordination Layer"]
+        M2 <--> M3["🎭 Agent 2<br/>Writer"]
+        M2 <--> M4["🎭 Agent 3<br/>Reviewer"]
+        M2 <--> M5["🎭 Agent 4<br/>Publisher"]
+    end
+    
+    subgraph "🔄 Reflection Pattern"
+        direction TB
+        RF1["⚡ Execute Action"] --> RF2["📊 Evaluate Result"]
+        RF2 --> RF3["🤔 Reflect & Learn"]
+        RF3 --> RF4["📝 Update Strategy"]
+        RF4 --> RF1
+    end
+    
+    %% Styling
+    style R2 fill:#e1f5fe,stroke:#0277bd,stroke-width:2px
+    style P2 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style P3 fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style M2 fill:#e8f5e8,stroke:#388e3c,stroke-width:3px
+    style RF2 fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    style RF3 fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    
+    %% Agent styling
+    style R3A fill:#e3f2fd,stroke:#1565c0,stroke-width:1px
+    style R3B fill:#e3f2fd,stroke:#1565c0,stroke-width:1px
+    style R3C fill:#e3f2fd,stroke:#1565c0,stroke-width:1px
+    style R3D fill:#e3f2fd,stroke:#1565c0,stroke-width:1px
+    
+    style M1 fill:#e0f2e1,stroke:#2e7d32,stroke-width:1px
+    style M3 fill:#e0f2e1,stroke:#2e7d32,stroke-width:1px
+    style M4 fill:#e0f2e1,stroke:#2e7d32,stroke-width:1px
+    style M5 fill:#e0f2e1,stroke:#2e7d32,stroke-width:1px

@@ -1,0 +1,18 @@
+%% Progression from zero-shot to few-shot to fine-tuning
+%% Value-add: shows adaptation paths and what changes between stages.
+flowchart LR
+  subgraph ZeroShot[Zero-Shot]
+    Z1([Model + Prompt])
+    Z2([No Examples])
+  end
+  subgraph FewShot[Few-Shot]
+    F1([Model + Prompt + Few Examples])
+    F2([In-Context Learning])
+  end
+  subgraph FineTuning[Fine-Tuning]
+    T1([Model Retraining])
+    T2([Labeled Dataset])
+  end
+
+  Z1 --> F1 --> T1
+  Z2 --> F2 --> T2

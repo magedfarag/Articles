@@ -1,0 +1,21 @@
+%% Conceptual embedding space — semantic neighborhoods
+graph LR
+  K[king]
+  Q[queen]
+  M[man]
+  W[woman]
+  A[apple]
+  F[fruit]
+
+  K --- Q
+  M --- W
+  Q --- W
+  A --- F
+
+  %% Analogy hint (not to scale)
+  K -. gender .- M
+  Q -. gender .- W
+
+  classDef cluster fill:#eefcf5,stroke:#34a853,color:#0b3d20;
+  class K,Q,M,W cluster;
+  class A,F cluster;

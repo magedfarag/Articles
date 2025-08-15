@@ -1,0 +1,13 @@
+flowchart TD
+    A["Input x"]
+    B["Forward Pass"]
+    C["Compute Loss"]
+    D["Backward Pass (compute gradients)"]
+    E["Weight Update"]
+    F["Output Updated Weights"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F

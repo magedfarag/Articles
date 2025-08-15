@@ -1,0 +1,21 @@
+{
+  "chat.editing.confirmEditRequestRemoval": false,   // stop confirm on undo.
+  "chat.editing.confirmEditRequestRetry": false,     // stop confirm on redo.
+  "chat.editing.autoAcceptDelay": 3,                 // seconds.
+  "chat.notifyWindowOnConfirmation": false,          // quiet the window.
+  "github.copilot.chat.scopeSelection": false,       // skip scope prompt.
+  "chat.editRequests": "none",             // disable request editing UI.
+  "chat.agent.enabled": true,                                   // turn Agent Mode on.
+  "chat.agent.maxRequests": 90,                                 // allow longer autonomous runs.
+  "github.copilot.chat.agent.autoFix": true,                    // let agent auto-apply fixes.
+  "chat.tools.terminal.autoApprove": {
+    "npx": true, "node": true, "mmdc": true, "svgo": true,
+    "pwsh": true, "powershell": true, "bash": true,
+    "rm": false, "rmdir": false, "del": false, "kill": false,
+    "curl": false, "wget": false, "chmod": false, "chown": false,
+    "/^Remove-Item\\b/i": false
+  },                                                            // command allow/deny list.
+  "security.workspace.trust.startupPrompt": "never",  // fewer prompts.
+  "security.workspace.trust.enabled": true,          // disable workspace trust.
+  "chat.tools.autoApprove": true                               // keep global auto-approve off.
+}

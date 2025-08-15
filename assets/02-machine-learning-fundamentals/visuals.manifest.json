@@ -1,0 +1,40 @@
+{
+  "article": 2,
+  "slug": "02-machine-learning-fundamentals",
+  "version": 2,
+  "visuals": [
+    {
+      "id": "ml-workflow",
+      "source": "diagrams/transformer-flow.mmd",
+      "alt": "Complete machine learning workflow from raw data through preprocessing, feature engineering, train/validation split, model selection (supervised, unsupervised, reinforcement learning), training, cross-validation, hyperparameter tuning, and final deployment. Shows decision points and feedback loops that are essential for successful ML projects.",
+      "placement": "H2: Section 1: Learning Paradigms",
+      "caption": "Machine Learning Workflow",
+      "checksum": "c40914aa7b5c04dd06065193794750614095702ea42e4342634e05d335718164",
+      "format": "svg",
+      "complexity": "high",
+      "lastUpdated": "2025-08-12T02:01:44"
+    },
+    {
+      "id": "learning-paradigms",
+      "source": "diagrams/cnn-rnn-transformer.mmd",
+      "alt": "Side-by-side comparison of the three main machine learning paradigms: supervised learning with labeled data leading to classification and regression algorithms, unsupervised learning discovering patterns in unlabeled data through clustering and dimensionality reduction, and reinforcement learning using agent-environment interactions with rewards to learn optimal policies.",
+      "placement": "H3: Technical Explanation",
+      "caption": "Three Learning Paradigms",
+      "checksum": "66949000cd7834517d47502298ccdd3087125755c372403fbffdfd87b2105bf0",
+      "format": "svg",
+      "complexity": "medium",
+      "lastUpdated": "2025-08-12T02:01:44"
+    },
+    {
+      "id": "algorithm-pipeline",
+      "source": "diagrams/rag-architecture.mmd",
+      "alt": "Algorithm training pipeline showing the flow from training data through feature extraction, algorithm selection (linear regression, decision trees, random forest), optimization techniques (gradient descent, split criteria, bootstrap sampling), model validation, overfitting detection, regularization feedback loop, and final model deployment for predictions.",
+      "placement": "H2: Section 2: Core Algorithms",
+      "caption": "Algorithm Training Pipeline",
+      "checksum": "c58b9546ccdf2ae8412358d3f433f6d4abcc218bd119b7cfe220ac6497edfd11",
+      "format": "svg",
+      "complexity": "high",
+      "lastUpdated": "2025-08-12T02:01:44"
+    }
+  ]
+}

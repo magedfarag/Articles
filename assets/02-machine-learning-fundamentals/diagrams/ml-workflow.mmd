@@ -1,0 +1,71 @@
+%% Enhanced ML Workflow Covering 5 Paradigms with Detailed Steps
+flowchart TD
+    %% Data Input and Preprocessing
+    Data[📊 Raw Data<br/>Text, Images, Numbers] --> Clean[🧹 Data Cleaning<br/>Handle Missing Values]
+    Clean --> Features[⚙️ Feature Engineering<br/>Extract & Transform]
+    Features --> Split[📂 Train/Validation Split]
+    Split --> Choice[🤔 Paradigm Selection<br/>Based on Problem Type]
+
+    %% Supervised Learning Path
+    Choice -->|Labeled Data Available| SL[🎯 Supervised Learning<br/>Classification/Regression]
+    SL --> SL_Algo[🔧 Algorithm Selection<br/>Linear/Tree/Neural]
+    SL_Algo --> SL_T[📚 Model Training<br/>Learn from X→y Mapping]
+    SL_T --> SL_V[✅ Validation<br/>Cross-validation]
+    SL_V --> SL_P[🎯 Predictions & Testing<br/>Performance Metrics]
+
+    %% Unsupervised Learning Path
+    Choice -->|No Labels Available| UL[🔍 Unsupervised Learning<br/>Pattern Discovery]
+    UL --> UL_Algo[🔧 Algorithm Selection<br/>Clustering/Dimensionality]
+    UL_Algo --> UL_D[🧩 Discover Hidden Patterns<br/>Groups & Structures]
+    UL_D --> UL_E[📊 Evaluation<br/>Silhouette/Inertia]
+
+    %% Semi-Supervised Learning Path
+    Choice -->|Few Labels + Unlabeled| SSL[⚖️ Semi-Supervised Learning<br/>Best of Both Worlds]
+    SSL --> SSL_C[🔗 Combine Data Sources<br/>Labeled + Unlabeled]
+    SSL_C --> SSL_T[📈 Enhanced Training<br/>Leverage All Data]
+    SSL_T --> SSL_E[📊 Model Evaluation<br/>Improved Performance]
+
+    %% Self-Supervised Learning Path
+    Choice -->|Rich Structure Available| SSuL[🔄 Self-Supervised Learning<br/>Learn from Data Itself]
+    SSuL --> SSuL_P[🎭 Create Pretext Tasks<br/>Mask/Predict/Transform]
+    SSuL_P --> SSuL_T[🧠 Representation Learning<br/>Extract Meaningful Features]
+    SSuL_T --> SSuL_F[🎯 Fine-tuning<br/>Adapt to Downstream Tasks]
+
+    %% Reinforcement Learning Path
+    Choice -->|Interactive Environment| RL[🎮 Reinforcement Learning<br/>Learn through Actions]
+    RL --> RL_E[🌍 Environment Setup<br/>States, Actions, Rewards]
+    RL_E --> RL_A[🤖 Agent Interaction<br/>Explore & Exploit]
+    RL_A --> RL_T[📈 Policy Learning<br/>Maximize Cumulative Reward]
+    RL_T --> RL_O[🎯 Optimal Strategy<br/>Learned Behavior]
+
+    %% Convergence and Deployment
+    SL_P --> Deploy[🚀 Model Deployment<br/>Production Ready]
+    UL_E --> Deploy
+    SSL_E --> Deploy
+    SSuL_F --> Deploy
+    RL_O --> Deploy
+
+    Deploy --> Monitor[📊 Monitoring & Feedback<br/>Performance Tracking]
+    Monitor -->|Model Drift Detected| Features
+
+    %% Cross-paradigm connections
+    UL_D -.->|Feature Discovery| SL_Algo
+    SSL_T -.->|Improved Representations| SSuL_T
+    SSuL_F -.->|Transfer Learning| SL_T
+
+    %% Styling
+    classDef dataFlow fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef supervised fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    classDef unsupervised fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef semiSupervised fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    classDef selfSupervised fill:#e0f2f1,stroke:#00695c,stroke-width:2px
+    classDef reinforcement fill:#ffebee,stroke:#c62828,stroke-width:2px
+    classDef deployment fill:#f9fbe7,stroke:#827717,stroke-width:2px
+
+    class Data,Clean,Features,Split dataFlow
+    class Choice,SL,SL_Algo,SL_T,SL_V,SL_P supervised
+    class UL,UL_Algo,UL_D,UL_E unsupervised
+    class SSL,SSL_C,SSL_T,SSL_E semiSupervised
+    class SSuL,SSuL_P,SSuL_T,SSuL_F selfSupervised
+    class RL,RL_E,RL_A,RL_T,RL_O reinforcement
+    class Deploy,Monitor deployment

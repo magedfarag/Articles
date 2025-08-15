@@ -1,0 +1,20 @@
+%% From Text to Tensors — Featured visual
+flowchart LR
+  A["Raw text"] --> B[Tokenizer]
+  subgraph Methods
+    BPE[BPE]
+    WP[WordPiece]
+    SP[SentencePiece]
+  end
+  B -->|choose method| BPE
+  B -->|choose method| WP
+  B -->|choose method| SP
+  B --> C["Tokens"]
+  C --> D["Token IDs (vocab lookup)"]
+  D --> E["Pad / Truncate"]
+  E --> F["Embedding Layer"]
+  F --> G["Dense Vectors"]
+  G --> H["Model"]
+
+  classDef stage fill:#eef6ff,stroke:#5b9bd5,color:#1d3b53;
+  class A,B,C,D,E,F,G,H stage;

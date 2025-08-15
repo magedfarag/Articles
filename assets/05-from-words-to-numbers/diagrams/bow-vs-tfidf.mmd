@@ -1,0 +1,19 @@
+%% Bag-of-Words vs TF-IDF pipeline
+flowchart LR
+  D1[Documents] --> T[Tokenize]
+  T --> V[Vocabulary]
+  V -->|counts| BOW[BoW Count Vector]
+  V -->|tf * idf| TFIDF[TF-IDF Weighted Vector]
+
+  subgraph Weights
+    TF[Term Frequency]
+    IDF[Inverse Doc Frequency]
+  end
+  T --> TF
+  D1 --> IDF
+  TF & IDF --> TFIDF
+
+  classDef left fill:#f0fff4,stroke:#2f855a,color:#1f452f;
+  classDef right fill:#f7faff,stroke:#2b6cb0,color:#1a365d;
+  class BOW left;
+  class TFIDF right;

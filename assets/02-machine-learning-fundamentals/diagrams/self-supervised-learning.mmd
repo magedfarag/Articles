@@ -1,0 +1,27 @@
+%% Mermaid diagram for Self-Supervised Learning (Detailed)
+flowchart TD
+    %% Start with raw data
+    D[Raw Data]
+    %% Data is then corrupted/masked to create a challenge
+    M[Data Masking / Corruption]
+    %% Pretext task formulation from the masked data
+    PT[Pretext Task Formation]
+    %% Pseudo-labels are automatically generated
+    PL[Pseudo-Label Generation]
+    %% Model is trained on the pretext task
+    TR[Model Training]
+    %% Learned representations are extracted
+    RP[Representation Learning]
+    %% Optional fine-tuning or evaluation
+    E[Evaluation / Fine-Tuning]
+
+    %% Data flow
+    D --> M
+    M --> PT
+    PT --> PL
+    PL --> TR
+    TR --> RP
+    RP --> E
+
+    %% Feedback loop for iterative improvement
+    TR -- Feedback --> PT

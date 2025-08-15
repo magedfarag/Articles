@@ -1,0 +1,16 @@
+flowchart LR
+  PI1[User Prompt] --> PI2[Input Validation]
+  PI2 --> PI3[Prompt Scaffolding]
+  PI3 --> PI4[AI Model]
+  PI4 --> PI5[Output Monitoring]
+  PI5 --> PI6[Response]
+  PI1 -.->|Malicious Input| PI3
+  PI3 -.->|Injection Detected| PI2
+  PI4 -.->|Adversarial Detection| PI5
+  PI2 -->|Sanitize| PI3
+  PI5 -->|Alert| PI2
+  subgraph Defense[Defense Mechanisms]
+    PI2
+    PI3
+    PI5
+  end

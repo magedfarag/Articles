@@ -1,0 +1,20 @@
+flowchart TD
+    LeNet5[LeNet-5 1998] --> AlexNet[AlexNet 2012]
+    AlexNet --> VGGNet[VGGNet 2014]
+    VGGNet --> GoogLeNet[GoogLeNet/Inception 2014]
+    GoogLeNet --> ResNet[ResNet 2015]
+    ResNet --> EfficientNet[EfficientNet 2019]
+    %% Key milestones
+    AlexNet -.-> DeepCNN["Breakthrough: Deep CNNs, GPU training"]
+    ResNet -.-> Residuals["100+ layers, residual connections"]
+    EfficientNet -.-> Scaling["Compound scaling, efficiency"]
+    %% Styling for accessibility
+    style LeNet5 fill:#e1f5fe,stroke:#3498db,stroke-width:2px
+    style AlexNet fill:#e1f5fe,stroke:#3498db,stroke-width:2px
+    style VGGNet fill:#e1f5fe,stroke:#3498db,stroke-width:2px
+    style GoogLeNet fill:#e1f5fe,stroke:#3498db,stroke-width:2px
+    style ResNet fill:#e1f5fe,stroke:#3498db,stroke-width:2px
+    style EfficientNet fill:#e1f5fe,stroke:#3498db,stroke-width:2px
+    style DeepCNN fill:#f8f9fa,stroke:#34495e,stroke-width:2px
+    style Residuals fill:#f8f9fa,stroke:#34495e,stroke-width:2px
+    style Scaling fill:#f8f9fa,stroke:#34495e,stroke-width:2px

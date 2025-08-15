@@ -1,0 +1,17 @@
+flowchart LR
+  PG1[Policies & Guidelines] --> GB1[Governance Bodies]
+  GB1 --> DA1[Documentation & Audits]
+  DA1 --> CS1[Compliance Standards]
+  CS1 --> EU1[EU AI Act]
+  CS1 --> IEEE1[IEEE P7000 Series]
+  PG1 -->|Transparency| DA1
+  GB1 -->|Ethics Review| CS1
+  DA1 -->|Model Cards| CS1
+  subgraph Governance[Responsible AI Governance]
+    PG1
+    GB1
+    DA1
+    CS1
+    EU1
+    IEEE1
+  end

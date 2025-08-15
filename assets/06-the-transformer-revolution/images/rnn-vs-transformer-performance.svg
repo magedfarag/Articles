@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" role="img" aria-labelledby="title desc"><title id="title">Bar chart comparing RNN and Transformer training times</title><desc id="desc">RNN training time is approximately 8 hours, shown as a long bar. Transformer training time is approximately 1 hour, shown as a short bar. This illustrates the speed advantage of Transformers over RNNs on the same dataset.</desc><style>
+    .axis { stroke: #888; stroke-width: 1; }
+    .label { font: 14px system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; fill: #333; }
+    .bar { fill: #3498db; }
+    .bar.rnn { fill: #e67e22; }
+    .grid { stroke: #eee; stroke-width: 1; }
+  </style><g><line class="grid" x1="100" y1="40" x2="480" y2="40" /><line class="grid" x1="100" y1="90" x2="480" y2="90" /><line class="grid" x1="100" y1="140" x2="480" y2="140" /></g><line class="axis" x1="100" y1="170" x2="480" y2="170" /><text class="label" x="480" y="188" text-anchor="end">Time (hours)</text><text class="label" x="10" y="80">RNN</text><text class="label" x="10" y="130">Transformer</text><rect class="bar rnn" x="100" y="60" width="360" height="30" rx="4" ry="4" /><text class="label" x="465" y="80" text-anchor="end">8 h</text><rect class="bar" x="100" y="110" width="45" height="30" rx="4" ry="4" /><text class="label" x="150" y="130" text-anchor="start">1 h</text></svg>

@@ -1,0 +1,23 @@
+%% Conceptual scatter plot clusters for embeddings (approximation)
+%% Mermaid scatterPlot is supported in newer mermaid versions; if unsupported, consider a simple flowchart substitute.
+%% Fallback cluster visualization using subgraphs
+flowchart LR
+  subgraph GPT[GPT Cluster]
+    G1((GPT sample 1))
+    G2((GPT sample 2))
+    G3((GPT sample 3))
+  end
+  subgraph BERT[BERT Cluster]
+    B1((BERT sample 1))
+    B2((BERT sample 2))
+    B3((BERT sample 3))
+  end
+  subgraph EMB[Embeddings Cluster]
+    E1((Embedding 1))
+    E2((Embedding 2))
+    E3((Embedding 3))
+  end
+  %% Light related links to imply proximity (not spatial)
+  G1 -. semantic similarity .- E1
+  B2 -. semantic similarity .- E2
+  G3 -. task proximity .- B1

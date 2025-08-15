@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building Language Giants: The Complete Guide to Creating Large Language Models</title>
+  <meta name="description" content="Comprehensive walkthrough of LLM development from data curation to evaluation, including costs, technical challenges, and architectural decisions.">
+  <meta name="keywords" content="llm-development, language-models, model-training, ai-infrastructure, transformer-architecture">
+
+<style>
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        line-height: 1.6;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        color: #333;
+    }
+
+  /* Make images responsive within the article container */
+  img {
+    max-width: 100%;
+    height: auto;
+    cursor: pointer;
+  }
+
+    h1 {
+        color: #2c3e50;
+        border-bottom: 3px solid #3498db;
+        padding-bottom: 10px;
+    }
+
+    h2 {
+        color: #34495e;
+        margin-top: 30px;
+        border-left: 4px solid #3498db;
+        padding-left: 15px;
+    }
+
+    h3 {
+        color: #34495e;
+        margin-top: 25px;
+    }
+
+    .meta-info {
+        background: #f8f9fa;
+        padding: 15px;
+        border-left: 4px solid #3498db;
+        margin: 20px 0;
+    }
+
+        /* Full screen image modal styles */
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            animation: fadeIn 0.3s;
+        }
+
+        .image-modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            max-width: 95%;
+            max-height: 95%;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #333;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover,
+        .close-modal:focus {
+            color: #666;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        .image-modal.fade-out {
+            animation: fadeOut 0.3s;
+        }
+    </style>
+</head>
+<body>
+  <h1>Building Language Giants: The Complete Guide to Creating Large Language Models</h1>
+  <p>Imagine standing in front of a digital library so vast that it holds more knowledge than any human lifetime could absorb—then distilling that entire library into a single AI system. In 2025, this remarkable feat is no longer science fiction but the everyday promise of Large Language Models (LLMs). Whether you are typing a query into a search engine, asking a virtual assistant for code suggestions, or exploring the frontiers of automated research, LLMs silently power many of today’s most intelligent applications.</p>
+
+  <h2 id="cost-analysis">1. Cost Analysis: Understanding GPU Hours and Financial Requirements</h2>
+  <p>Training a modern LLM can cost anywhere from tens of thousands to millions of dollars. To plan effectively, you need to break down expenses into discrete components:</p>
+  <ul>
+    <li><strong>Compute Resources:</strong> GPU/TPU hours multiplied by cloud or on-prem rates</li>
+    <li><strong>Storage and Networking:</strong> High-speed NVMe storage, data egress, and backups</li>
+    <li><strong>Engineering Time:</strong> Dataset preparation, model tuning, and troubleshooting</li>
+    <li><strong>Energy and Cooling:</strong> Power consumption for data centers</li>
+  </ul>
+  <figure>
+  <img src="../assets/07-building-language-giants/images/bar-chart-showing-cost-breakdown-for-small-medium-and-large-llm-training.svg" alt="Bar chart comparing compute and storage costs for small (7B), medium (70B), and large (175B+) LLMs." loading="lazy" decoding="async" width="700" height="500">
+    <figcaption>Figure: Cost breakdown by model size.</figcaption>
+  </figure>
+  <pre><code># Estimate cost for a 70B-parameter model on AWS
+gpu_hour_rate = 3.06  # USD per p4d.24xlarge hour
+training_hours = 1000  # approximate hours for convergence
+storage_cost_per_gb = 0.10  # USD per GB-month
+
+total_compute_cost = gpu_hour_rate * training_hours
+total_storage_cost = 10000 * storage_cost_per_gb  # 10 TB of data
+print(f"Compute: ${total_compute_cost:,.0f}")
+print(f"Storage: ${total_storage_cost:,.0f}")
+</code></pre>
+
+  <h2 id="data-pipeline">2. Data Curation Pipeline: Collection, Cleaning, and Tokenization</h2>
+  <p>High-quality data is the backbone of any LLM. A robust ETL (Extract-Transform-Load) pipeline ensures your model learns from accurate, representative samples.</p>
+  <figure>
+  <img src="../assets/07-building-language-giants/images/flowchart-of-data-ingestion-deduplication-cleaning-and-tokenization-steps.svg" alt="Flowchart illustrating data ingestion, cleaning steps, and tokenization for LLM input." width="993" height="70" loading="lazy" decoding="async">
+    <figcaption>Figure: Data curation pipeline.</figcaption>
+  </figure>
+  <pre><code>from pathlib import Path
+import hashlib
+
+seen = set()
+deduped = []
+for file in Path("data/raw").glob("**/*.txt"):
+    text = file.read_text()
+    h = hashlib.sha256(text.encode()).hexdigest()
+    if h not in seen:
+        seen.add(h)
+        deduped.append(text)
+# Save deduplicated data
+Path("data/clean").write_text("\n".join(deduped))
+</code></pre>
+
+  <h2 id="model-architecture">3. Model Architecture: Choosing and Scaling Transformers</h2>
+  <p>Transformers remain the gold standard for LLMs, but deciding on width (hidden size), depth (layers), and attention mechanisms involves trade-offs:</p>
+  <pre><code>from transformers import AutoConfig, AutoModelForCausalLM
+
+config = AutoConfig.from_pretrained(
+    "gpt2-large",
+    n_layer=48, hidden_size=1600, n_head=25,
+    attention_window=512  # for sparse attention
+)
+model = AutoModelForCausalLM.from_config(config)
+</code></pre>
+  <figure>
+  <img src="../assets/07-building-language-giants/images/transformer-layer-showing-self-attention-feed-forward-network-and-add-norm-opera.svg" alt="Transformer layer showing self-attention, feed-forward network, and add & norm operations." width="260" height="382" loading="lazy" decoding="async">
+    <figcaption>Figure: Transformer layer diagram.</figcaption>
+  </figure>
+
+  <h2 id="training-scale">4. Training at Scale: Parallelization and Optimization Techniques</h2>
+  <p>Scaling LLM training requires distributing work across multiple GPUs or nodes:</p>
+  <ul>
+    <li><strong>Data Parallelism:</strong> Each worker processes different data batches and synchronizes gradients.</li>
+    <li><strong>Model Parallelism:</strong> Split model parameters across GPUs (e.g., pipeline or tensor parallelism).</li>
+    <li><strong>Mixed Precision Training:</strong> Use FP16 or BF16 to reduce memory and speed up compute.</li>
+  </ul>
+  <figure>
+  <img src="../assets/07-building-language-giants/images/illustration-of-gpus-on-multiple-nodes-exchanging-micro-batches-during-training.svg" alt="Illustration of GPUs on multiple nodes exchanging micro-batches during training." width="718" height="70" loading="lazy" decoding="async">
+    <figcaption>Figure: Multi-node pipeline parallelism.</figcaption>
+  </figure>
+  <pre><code>from torch.cuda.amp import autocast, GradScaler
+
+scaler = GradScaler()
+for batch in dataloader:
+    optimizer.zero_grad()
+    with autocast():
+        outputs = model(**batch)
+        loss = outputs.loss
+    scaler.scale(loss).backward()
+    scaler.step(optimizer)
+    scaler.update()
+</code></pre>
+
+  <h2 id="evaluation">5. Evaluation &amp; Benchmarking: Ensuring Model Quality</h2>
+  <p>A rigorous evaluation framework ensures your LLM meets performance and safety standards:</p>
+  <pre><code>from datasets import load_metric
+
+metric = load_metric("perplexity")
+perp = metric.compute(model=model, dataset=eval_dataset)
+print(f"Validation Perplexity: {perp['perplexity']:.2f}")
+</code></pre>
+  <table>
+    <tr><th>Task</th><th>Dataset</th><th>Metric</th></tr>
+    <tr><td>Language Modeling</td><td>WikiText</td><td>Perplexity</td></tr>
+    <tr><td>Translation</td><td>WMT</td><td>BLEU Score</td></tr>
+    <tr><td>Question Answering</td><td>SQuAD</td><td>F1 Score</td></tr>
+    <tr><td>Long-Range Dependencies</td><td>LAMBADA</td><td>Accuracy</td></tr>
+  </table>
+
+  <h2>Conclusion</h2>
+  <p>We’ve outlined the end-to-end process of creating a large language model: accurately estimating compute and infrastructure costs, curating and tokenizing high-quality data, selecting and scaling transformer architectures, optimizing distributed training, and rigorously evaluating model performance. Each stage—from pilot experiments to full-scale training—plays a critical role in building an effective, efficient, and reliable LLM.</p>
+
+
+<!-- Image Modal -->
+<div id="imageModal" class="image-modal">
+    <span class="close-modal">&times;</span>
+    <img class="modal-content" id="modalImage">
+</div>
+
+<script>
+// Image modal functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    const closeBtn = document.querySelector('.close-modal');
+    
+    // Add click event to all images in figure elements
+    document.querySelectorAll('figure img').forEach(function(img) {
+        img.addEventListener('click', function() {
+            modal.classList.add('show');
+            modalImg.src = this.src;
+            modalImg.alt = this.alt;
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        });
+    });
+    
+    // Close modal when clicking the X
+    closeBtn.addEventListener('click', closeModal);
+    
+    // Close modal when clicking outside the image
+    modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('show')) {
+            closeModal();
+        }
+    });
+    
+    function closeModal() {
+        modal.classList.add('fade-out');
+        setTimeout(function() {
+            modal.classList.remove('show', 'fade-out');
+            document.body.style.overflow = ''; // Restore scrolling
+        }, 300);
+    }
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+

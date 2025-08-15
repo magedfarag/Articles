@@ -1,0 +1,5 @@
+flowchart LR
+    Kernel["3x3 Convolutional Kernel"] --> Slide["Slide Kernel Over Image Patch"]
+    Slide --> Multiply["Element-wise Multiplication"]
+    Multiply --> Sum["Sum of Products + Bias"]
+    Sum --> Feature["Feature Map Output Value"]

@@ -1,0 +1,41 @@
+graph TB
+    subgraph "Input Sequence"
+        W1[The] --> E1[Embedding 1]
+        W2[bank] --> E2[Embedding 2]
+        W3[was] --> E3[Embedding 3]
+        W4[flooded] --> E4[Embedding 4]
+    end
+    
+    subgraph "Self-Attention Computation"
+        E1 --> Q1[Query 1]
+        E2 --> Q2[Query 2]
+        E3 --> Q3[Query 3]
+        E4 --> Q4[Query 4]
+        
+        E1 --> K1[Key 1]
+        E2 --> K2[Key 2]
+        E3 --> K3[Key 3]
+        E4 --> K4[Key 4]
+        
+        E1 --> V1[Value 1]
+        E2 --> V2[Value 2]
+        E3 --> V3[Value 3]
+        E4 --> V4[Value 4]
+    end
+    
+    subgraph "Attention Weights"
+        Q2 --> A21[0.1]
+        Q2 --> A22[1.0]
+        Q2 --> A23[0.2]
+        Q2 --> A24[0.8]
+    end
+    
+    A21 --> O2[Contextual<br/>Embedding<br/>for 'bank']
+    A22 --> O2
+    A23 --> O2
+    A24 --> O2
+    
+    style W2 fill:#ffcdd2
+    style Q2 fill:#ffcdd2
+    style A24 fill:#c8e6c9
+    style O2 fill:#fff3e0

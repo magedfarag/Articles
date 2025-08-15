@@ -1,0 +1,8 @@
+%% Cosine similarity intuition
+flowchart LR
+  A[Vector A] --> DP[Dot Product]
+  B[Vector B] --> DP
+  NA[norm A] --> DIV[Divide by norms]
+  NB[norm B] --> DIV
+  DP --> DIV
+  DIV --> C[Cosine similarity value]

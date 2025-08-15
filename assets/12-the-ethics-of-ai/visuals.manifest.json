@@ -1,0 +1,43 @@
+{
+  "article": 12,
+  "slug": "12-the-ethics-of-ai",
+  "version": 4,
+  "visuals": [
+    {
+      "id": "red-teaming-workflow",
+      "source": "diagrams/red-teaming-workflow.mmd",
+      "alt": "A detailed flowchart illustrating the enterprise AI red teaming workflow, including threat modeling, adversarial testing, vulnerability reporting, remediation, and compliance validation. Shows how red teams simulate attacks, probe models, and feed results into governance and audit processes.",
+      "placement": "H2: Case Study: Enterprise Red Team Workflow",
+      "caption": "Enterprise AI Red Teaming Workflow",
+      "complexity": "high",
+      "lastUpdated": "2025-08-12T00:00:00Z"
+    },
+    {
+      "id": "prompt-injection-defense",
+      "source": "diagrams/prompt-injection-defense.mmd",
+      "alt": "Diagram showing the lifecycle of a prompt through an AI system, highlighting points of vulnerability to injection attacks and the implementation of scaffolding, input validation, and monitoring to prevent malicious manipulation.",
+      "placement": "H2: 2. Prompt Injection and Adversarial Attacks",
+      "caption": "Prompt Injection Defense Lifecycle",
+      "complexity": "medium",
+      "lastUpdated": "2025-08-12T00:00:00Z"
+    },
+    {
+      "id": "bias-mitigation-pipeline",
+      "source": "diagrams/bias-mitigation-pipeline.mmd",
+      "alt": "Pipeline diagram illustrating the process of bias detection and mitigation in AI, including data auditing, fairness metrics, re-sampling, re-weighting, and automated tooling integration. Shows how each step contributes to reducing bias in model outcomes.",
+      "placement": "H2: 3. Bias Detection and Mitigation Techniques",
+      "caption": "Bias Mitigation Pipeline",
+      "complexity": "medium",
+      "lastUpdated": "2025-08-12T00:00:00Z"
+    },
+    {
+      "id": "responsible-ai-governance-framework",
+      "source": "diagrams/responsible-ai-governance-framework.mmd",
+      "alt": "Framework diagram mapping the components of responsible AI governance, including policies, guidelines, ethics review boards, documentation, audits, and compliance with standards like the EU AI Act and IEEE P7000 series.",
+      "placement": "H2: 4. Responsible AI Frameworks and Governance",
+      "caption": "Responsible AI Governance Framework",
+      "complexity": "medium",
+      "lastUpdated": "2025-08-12T00:00:00Z"
+    }
+  ]
+}

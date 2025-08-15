@@ -1,0 +1,10 @@
+flowchart LR
+  IMG[Input image] --> PATCH[Split into patches]
+  PATCH --> PROJ[Linear projection of patches]
+  PROJ --> PE[Add positional encoding + CLS token]
+  PE --> ENC[Transformer Encoder layers]
+  ENC --> HEAD[MLP head]
+  HEAD --> PRED[Classification logits]
+
+  classDef b fill:#eef,stroke:#345;
+  class PATCH,PROJ,ENC,HEAD b;

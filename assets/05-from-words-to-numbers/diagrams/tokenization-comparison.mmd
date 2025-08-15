@@ -1,0 +1,30 @@
+%% Tokenization methods compared on the same sentence
+flowchart TB
+  subgraph Input
+    I["Sentence: unbelievable emoji results!"]
+  end
+
+  subgraph Whitespace
+    W1[unbelievable]
+    W2[emoji]
+    W3[results!]
+  end
+
+  subgraph Subword Methods
+    S1[un]
+    S2[believe]
+    S3[able]
+    S4[space]
+    S5[results]
+    S6[!]
+    S7[emoji]
+  end
+
+  I -->|whitespace| W1
+  I -->|whitespace| W2
+  I -->|whitespace| W3
+  I -->|subword| S1 --> S2 --> S3 --> S4 --> S5 --> S6
+  I -.->|emoji handling| S7
+
+  classDef bucket fill:#fff7e6,stroke:#e6a23c,color:#5a3f1c;
+  class W1,W2,W3,S1,S2,S3,S4,S5,S6,S7 bucket;

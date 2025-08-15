@@ -1,0 +1,29 @@
+graph TD
+    A[Training Data<br/>Features X + Labels y] --> B{Algorithm Selection}
+    B --> C[Linear Regression<br/>Continuous Output]
+    B --> D[Classification<br/>Discrete Categories]
+    B --> E[Logistic Regression<br/>Binary Classification]
+    
+    C --> F[Model Training<br/>Minimize Loss Function]
+    D --> F
+    E --> F
+    
+    F --> G[Trained Model]
+    
+    H[Test Data<br/>Features X only] --> G
+    G --> I[Predictions ŷ]
+    
+    J[True Labels y_test] --> K[Model Validation<br/>Accuracy Metrics]
+    I --> K
+    
+    K --> L{Performance<br/>Acceptable?}
+    L -->|No| M[Hyperparameter Tuning<br/>Feature Engineering]
+    L -->|Yes| N[Deploy Model]
+    
+    M --> F
+    
+    style A fill:#e1f5fe
+    style H fill:#e8f5e8
+    style G fill:#fff3e0
+    style N fill:#e8f5e8
+    style K fill:#f3e5f5

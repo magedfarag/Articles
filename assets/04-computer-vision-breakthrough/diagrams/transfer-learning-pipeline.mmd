@@ -1,0 +1,5 @@
+flowchart TD
+    Pretrain["Pre-trained CNN on ImageNet"] --> Remove["Remove Top Layers"]
+    Remove --> Add["Add Custom Dense Layers"]
+    Add --> Freeze["Freeze Base Model Weights"]
+    Freeze --> FineTune["Fine-tune on Target Dataset"]

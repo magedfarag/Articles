@@ -1,0 +1,11 @@
+%% Azure Multimodal Cognitive Services Endpoint Architecture
+flowchart TD
+  A[User Input: Text, Image, Audio] --> B[API Endpoint]
+  B --> C[Text Pipeline]
+  B --> D[Vision Pipeline]
+  B --> E[Audio Pipeline]
+  C --> F[Cloud Resources]
+  D --> F
+  E --> F
+  F --> G[Real-Time Application]
+  G --> H[Output]

@@ -1,0 +1,21 @@
+%% Streamed Inference Pipeline for Real-Time Multimodal AI
+flowchart LR
+  A[Audio Stream] --> B[Sliding Window]
+  C[Video Stream] --> D[Micro-Batch]
+  E[Text Input] --> F[Tokenization]
+  B --> G[Audio Encoder]
+  D --> H[Video Encoder]
+  F --> I[Text Encoder]
+  G --> J[Feature Embeddings]
+  H --> J
+  I --> J
+  J --> K[Cache Recent Embeddings]
+  K --> L[Edge Acceleration]
+  L --> M[Cloud Offloading]
+  M --> N[Non-blocking Inference]
+  N --> O[Output]
+  subgraph Async IO
+    G
+    H
+    I
+  end

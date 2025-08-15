@@ -1,0 +1,57 @@
+graph TB
+    subgraph EmbeddingSpace["High-Dimensional Embedding Space (768D → 2D projection)"]
+        subgraph FinancialCluster["Financial Terms"]
+            F1["'bank'<br/>[-0.2, 0.8]"]
+            F2["'loan'<br/>[-0.1, 0.9]"]
+            F3["'credit'<br/>[-0.3, 0.7]"]
+            F4["'mortgage'<br/>[-0.0, 0.8]"]
+        end
+        
+        subgraph GeographyCluster["Geography Terms"]
+            G1["'river'<br/>[0.7, -0.2]"]
+            G2["'stream'<br/>[0.8, -0.1]"]
+            G3["'shore'<br/>[0.6, -0.3]"]
+            G4["'coast'<br/>[0.9, -0.2]"]
+        end
+        
+        subgraph TechCluster["Technology Terms"]
+            T1["'algorithm'<br/>[0.2, 0.3]"]
+            T2["'neural'<br/>[0.3, 0.4]"]
+            T3["'model'<br/>[0.1, 0.2]"]
+            T4["'training'<br/>[0.4, 0.3]"]
+        end
+        
+        subgraph Queries["Query Examples"]
+            Q1["'I need a bank loan'<br/>→ Financial cluster<br/>cos_sim = 0.87"]
+            Q2["'Walk by the river bank'<br/>→ Geography cluster<br/>cos_sim = 0.72"]
+            Q3["'Train ML model'<br/>→ Tech cluster<br/>cos_sim = 0.91"]
+        end
+    end
+    
+    subgraph Metrics["Distance Metrics"]
+        COSINE["Cosine Similarity<br/>Range: [-1, 1]<br/>1 = identical<br/>0 = orthogonal<br/>-1 = opposite"]
+        
+        EUCLIDEAN["Euclidean Distance<br/>L2 norm<br/>√(Σ(ai-bi)²)<br/>0 = identical<br/>∞ = very different"]
+        
+        DOT["Dot Product<br/>Σ(ai × bi)<br/>Higher = more similar<br/>Sensitive to magnitude"]
+    end
+    
+    subgraph Applications["Real-world Applications"]
+        SEARCH["Semantic Search<br/>Find similar documents<br/>Threshold: cos_sim > 0.7"]
+        
+        CLUSTERING["Document Clustering<br/>K-means on embeddings<br/>Group similar content"]
+        
+        RECOM["Recommendation<br/>Content-based filtering<br/>User preference vectors"]
+    end
+    
+    Q1 -.->|"matches"| F1
+    Q2 -.->|"matches"| G1
+    Q3 -.->|"matches"| T1
+    
+    EmbeddingSpace --> COSINE
+    EmbeddingSpace --> EUCLIDEAN
+    EmbeddingSpace --> DOT
+    
+    COSINE --> SEARCH
+    EUCLIDEAN --> CLUSTERING  
+    DOT --> RECOM

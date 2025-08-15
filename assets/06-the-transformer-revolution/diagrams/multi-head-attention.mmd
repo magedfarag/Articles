@@ -1,0 +1,13 @@
+flowchart LR
+  QKV[Q, K, V] --> SPLIT[Split into h heads]
+  SPLIT --> H1[Head 1: Attention]
+  SPLIT --> H2[Head 2: Attention]
+  SPLIT --> HN[Head h: Attention]
+  H1 --> CAT[Concatenate]
+  H2 --> CAT
+  HN --> CAT
+  CAT --> WO[Linear projection W_o]
+  WO --> OUT[Output]
+
+  classDef head fill:#f6faff,stroke:#2c6db2;
+  class H1,H2,HN head;

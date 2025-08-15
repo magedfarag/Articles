@@ -1,0 +1,38 @@
+graph TB
+    subgraph Documents["Document Corpus"]
+        D1["'How to reset password?'<br/>→ [0.2, 0.8, -0.1, ...]"]
+        D2["'Billing and pricing info'<br/>→ [-0.1, 0.3, 0.7, ...]"]
+        D3["'Contact customer support'<br/>→ [0.5, -0.2, 0.4, ...]"]
+        D4["'Account login issues'<br/>→ [0.3, 0.7, -0.2, ...]"]
+        D5["'Payment methods'<br/>→ [-0.2, 0.1, 0.8, ...]"]
+    end
+    
+    subgraph Index["FAISS Vector Index"]
+        IDX["IndexFlatL2<br/>Dimension: 384<br/>Total vectors: 1,000+<br/>Index type: L2 distance"]
+    end
+    
+    subgraph Query["User Query Process"]
+        Q["'Forgot my password'"]
+        QE["Query Embedding<br/>[0.1, 0.9, -0.0, ...]"]
+        CALC["Similarity Calculation<br/>L2(query, doc1) = 0.23<br/>L2(query, doc2) = 0.89<br/>L2(query, doc3) = 0.76<br/>L2(query, doc4) = 0.31<br/>L2(query, doc5) = 0.94"]
+    end
+    
+    subgraph Results["Ranked Results"]
+        R1["1. 'How to reset password?' (0.23)"]
+        R2["2. 'Account login issues' (0.31)"]
+        R3["3. 'Contact customer support' (0.76)"]
+        THRESH["Similarity threshold: < 0.5<br/>Filter out irrelevant results"]
+    end
+    
+    D1 --> IDX
+    D2 --> IDX
+    D3 --> IDX
+    D4 --> IDX
+    D5 --> IDX
+    Q --> QE
+    QE --> CALC
+    IDX --> CALC
+    CALC --> R1
+    CALC --> R2
+    CALC --> R3
+    R3 --> THRESH

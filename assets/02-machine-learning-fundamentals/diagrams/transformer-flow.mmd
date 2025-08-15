@@ -1,0 +1,18 @@
+flowchart TD
+  A[Raw Data] --> B[Data Preprocessing]
+  B --> C[Feature Engineering]
+  C --> D[Train/Validation Split]
+  D --> E{Learning Type}
+  E -->|Supervised| F[Labeled Training]
+  E -->|Unsupervised| G[Pattern Discovery]
+  E -->|Reinforcement| H[Reward-Based Learning]
+  F --> I[Model Training]
+  G --> I
+  H --> I
+  I --> J[Cross Validation]
+  J --> K{Performance OK?}
+  K -->|No| L[Hyperparameter Tuning]
+  L --> I
+  K -->|Yes| M[Final Model]
+  M --> N[Test Set Evaluation]
+  N --> O[Deployment]

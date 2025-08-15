@@ -1,0 +1,6 @@
+graph TD
+    X[Input x] --> Q[Compute Q, K, V]
+    Q --> W[Compute Q·Kᵀ]
+    W --> S[Softmax]
+    S --> O[Multiply by V for Context]
+    O --> R[Output Context]

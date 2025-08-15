@@ -1,0 +1,71 @@
+flowchart TD
+    A["🎤 User Input<br/>Voice/Text/Image/Video"] --> B{"🔍 Input Type<br/>Detection & Routing"}
+    
+    B -->|"🎵 Voice"| C["🗣️ Speech Recognition<br/>Whisper/Azure Speech"]
+    B -->|"📝 Text"| D["📖 Text Processing<br/>NLP & Intent Analysis"]
+    B -->|"🖼️ Image"| E["👁️ Vision Analysis<br/>GPT-4o/Claude Vision"]
+    B -->|"🎥 Video"| F["🎬 Video Processing<br/>Frame extraction & analysis"]
+    
+    C --> G["🧠 Intent Understanding<br/>Multi-modal reasoning"]
+    D --> G
+    E --> G
+    F --> G
+    
+    G --> H["🔄 Context Integration<br/>Memory retrieval & fusion"]
+    H --> I["📋 Action Planning<br/>Goal decomposition"]
+    I --> J["⚡ Tool Execution<br/>Parallel processing"]
+    J --> K["💭 Response Generation<br/>Multi-modal synthesis"]
+    
+    K --> L{"📤 Output Format<br/>Selection"}
+    L -->|"🔊 Voice"| M["🗣️ Text-to-Speech<br/>Neural voice synthesis"]
+    L -->|"🎨 Visual"| N["🖼️ Image Generation<br/>DALL-E/Midjourney"]
+    L -->|"📝 Text"| O["📄 Formatted Response<br/>Rich text & markdown"]
+    L -->|"📊 Data"| P["📈 Visualization<br/>Charts & dashboards"]
+    
+    M --> Q["⚡ Real-Time Delivery<br/>Streaming & optimization"]
+    N --> Q
+    O --> Q
+    P --> Q
+    
+    %% Real-time feedback loop
+    Q -.->|"📊 Performance metrics"| H
+    Q -.->|"🔄 User feedback"| G
+    
+    %% Parallel processing indicators
+    J -.->|"🔧 Tool 1"| J1["🌐 Web Search"]
+    J -.->|"🔧 Tool 2"| J2["📊 Data Analysis"]
+    J -.->|"🔧 Tool 3"| J3["💾 Database Query"]
+    
+    J1 --> K
+    J2 --> K
+    J3 --> K
+    
+    %% Styling
+    style A fill:#e1f5fe,stroke:#0277bd,stroke-width:3px
+    style B fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style G fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px
+    style J fill:#e8f5e8,stroke:#388e3c,stroke-width:2px
+    style L fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style Q fill:#fff3e0,stroke:#f57c00,stroke-width:3px
+    
+    %% Input processing styling
+    style C fill:#e3f2fd,stroke:#1565c0,stroke-width:1px
+    style D fill:#e3f2fd,stroke:#1565c0,stroke-width:1px
+    style E fill:#e3f2fd,stroke:#1565c0,stroke-width:1px
+    style F fill:#e3f2fd,stroke:#1565c0,stroke-width:1px
+    
+    %% Output generation styling
+    style M fill:#e0f2e1,stroke:#2e7d32,stroke-width:1px
+    style N fill:#e0f2e1,stroke:#2e7d32,stroke-width:1px
+    style O fill:#e0f2e1,stroke:#2e7d32,stroke-width:1px
+    style P fill:#e0f2e1,stroke:#2e7d32,stroke-width:1px
+    
+    %% Tool styling
+    style J1 fill:#fff8e1,stroke:#ff8f00,stroke-width:1px
+    style J2 fill:#fff8e1,stroke:#ff8f00,stroke-width:1px
+    style J3 fill:#fff8e1,stroke:#ff8f00,stroke-width:1px
+    
+    %% Process flow styling
+    style H fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    style I fill:#fce4ec,stroke:#c2185b,stroke-width:1px
+    style K fill:#fce4ec,stroke:#c2185b,stroke-width:1px

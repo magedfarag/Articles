@@ -1,0 +1,55 @@
+graph TD
+    A["🌍 Environment Scan<br/>API Discovery & Documentation Analysis"] --> B["🔍 Tool Discovery<br/>Endpoint Detection & Capability Mapping"]
+    
+    B --> C["⚡ Capability Analysis<br/>Function Signature Extraction"]
+    C --> D["🔒 Security Assessment<br/>Authentication & Authorization Check"]
+    D --> E["📊 Usage Pattern Learning<br/>Example Generation & Validation"]
+    E --> F["🧪 Integration Testing<br/>Compatibility & Error Handling"]
+    F --> G["📈 Performance Monitoring<br/>Latency & Success Rate Tracking"]
+    
+    G --> H{"🚦 Quality Gates<br/>Performance & Reliability Check"}
+    
+    H -->|"✅ Pass<br/>Meets Standards"| I["🚀 Tool Activation<br/>Add to Agent Toolkit"]
+    H -->|"❌ Fail<br/>Below Threshold"| J["🚫 Tool Rejection<br/>Log & Archive"]
+    
+    I --> K["📚 Usage Instruction Generation<br/>Auto-generate Documentation"]
+    K --> L["📝 Tool Registry Update<br/>Add to Available Tools"]
+    L --> M["🔄 Continuous Monitoring<br/>Usage Analytics & Performance"]
+    
+    M --> N{"📊 Performance Check<br/>Ongoing Quality Assessment"}
+    N -->|"✅ Good<br/>Performing Well"| O["✅ Continue Usage<br/>Regular Operation"]
+    N -->|"⚠️ Poor<br/>Degraded Performance"| P["📉 Tool Deprecation<br/>Phase Out Process"]
+    
+    O --> M
+    P --> Q["🗑️ Remove from Registry<br/>Clean Up References"]
+    
+    %% Add feedback loops
+    J -.->|"Learn from failures"| C
+    P -.->|"Update quality gates"| H
+    
+    %% Styling
+    style A fill:#e1f5fe,stroke:#0277bd,stroke-width:2px
+    style D fill:#ffebee,stroke:#c62828,stroke-width:2px
+    style I fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px
+    style M fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    
+    %% Decision points
+    style H fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px
+    style N fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px
+    
+    %% Success path
+    style O fill:#c8e6c9,stroke:#4caf50,stroke-width:2px
+    
+    %% Failure/rejection path
+    style J fill:#ffcdd2,stroke:#f44336,stroke-width:2px
+    style P fill:#ffcdd2,stroke:#f44336,stroke-width:2px
+    style Q fill:#ffcdd2,stroke:#f44336,stroke-width:2px
+    
+    %% Process steps
+    style B fill:#e3f2fd,stroke:#1976d2,stroke-width:1px
+    style C fill:#e3f2fd,stroke:#1976d2,stroke-width:1px
+    style E fill:#e3f2fd,stroke:#1976d2,stroke-width:1px
+    style F fill:#e3f2fd,stroke:#1976d2,stroke-width:1px
+    style G fill:#e3f2fd,stroke:#1976d2,stroke-width:1px
+    style K fill:#e3f2fd,stroke:#1976d2,stroke-width:1px
+    style L fill:#e3f2fd,stroke:#1976d2,stroke-width:1px

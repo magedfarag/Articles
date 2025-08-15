@@ -1,0 +1,16 @@
+flowchart TD
+    A[User Query] --> B[Inference Engine]
+    B --> C{Knowledge Base}
+    C --> D[IF temp > 100°F<br/>AND infection = blood<br/>THEN recommend penicillin]
+    C --> E[IF symptoms = headache<br/>AND age > 65<br/>THEN check blood pressure]
+    C --> F[IF diagnosis = uncertain<br/>THEN request more tests]
+    B --> G[Rule Matching]
+    G --> H[Reasoning Chain]
+    H --> I[Expert Recommendation]
+    
+    style A fill:#e1f5fe
+    style I fill:#c8e6c9
+    style C fill:#fff3e0
+    style D fill:#fff3e0
+    style E fill:#fff3e0
+    style F fill:#fff3e0

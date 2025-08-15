@@ -1,0 +1,16 @@
+flowchart TD
+  DA1[Data Auditing] --> FM1[Fairness Metrics]
+  FM1 --> RW1[Re-sampling & Re-weighting]
+  RW1 --> AT1[Automated Tooling]
+  AT1 --> MO1[Model Outcomes]
+  DA1 -->|Detect Imbalances| FM1
+  FM1 -->|Evaluate Parity| RW1
+  RW1 -->|Balance Groups| AT1
+  AT1 -->|Bias Analysis| MO1
+  subgraph Bias_Mitigation[Bias Mitigation Steps]
+    DA1
+    FM1
+    RW1
+    AT1
+    MO1
+  end

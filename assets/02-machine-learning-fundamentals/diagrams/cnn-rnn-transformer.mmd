@@ -1,0 +1,30 @@
+flowchart LR
+  subgraph SUP[Supervised Learning]
+    S1[Labeled Training Data]
+    S2[Classification/Regression]
+    S3[Linear Regression]
+    S4[Decision Trees]
+    S5[Random Forest]
+    S1 --> S2
+    S2 --> S3
+    S2 --> S4
+    S2 --> S5
+  end
+  subgraph UNS[Unsupervised Learning]
+    U1[Unlabeled Data]
+    U2[Pattern Discovery]
+    U3[K-Means Clustering]
+    U4[PCA Dimensionality]
+    U1 --> U2
+    U2 --> U3
+    U2 --> U4
+  end
+  subgraph REI[Reinforcement Learning]
+    R1[Agent Environment]
+    R2[Actions & Rewards]
+    R3[Policy Learning]
+    R4[Q-Learning]
+    R1 --> R2
+    R2 --> R3
+    R3 --> R4
+  end

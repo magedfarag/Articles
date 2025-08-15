@@ -1,0 +1,9 @@
+flowchart LR
+  IN[Input embeddings] --> ENC[Encoder stack]
+  ENC --> ENC_OUT[Encoder outputs]
+
+  TGT[Shifted targets + pos enc] --> DEC_MSA[Masked self-attention]
+  DEC_MSA --> DEC_CA[Cross-attention]
+  ENC_OUT --> DEC_CA
+  DEC_CA --> DEC_FFN[FFN + Add & Norm]
+  DEC_FFN --> LOGITS[Linear + Softmax]

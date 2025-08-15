@@ -1,0 +1,11 @@
+flowchart LR
+  Q[Q] --> DOT[Q * transpose K]
+  K[K] --> DOT
+  DOT --> SCALE[Scale by 1/sqrt dk]
+  SCALE --> SM[Softmax across keys]
+  V[V] --> WSUM[Weighted sum]
+  SM --> WSUM
+  WSUM --> C[Context vector]
+
+  classDef step fill:#eef,stroke:#333;
+  class DOT,SCALE,SM,WSUM step;
